@@ -1,0 +1,558 @@
+:root {
+    --primary-color: #b22222;
+    --secondary-color: #1f2a44;
+    --accent-color: #ffa500;
+    --dark-bg: #121212;
+    --text-light: #f5f5f5;
+    --gradient-primary: linear-gradient(135deg, #b22222, #dc143c);
+    --gradient-secondary: linear-gradient(135deg, #1f2a44, #2e3b55);
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-bold: 0 12px 36px rgba(178, 34, 34, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+    color: #2c2c2c;
+    background: var(--dark-bg);
+    overflow-x: hidden;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, rgba(178, 34, 34, 0.85), rgba(220, 20, 60, 0.85)), 
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438') no-repeat center center/cover;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    color: var(--text-light);
+    isolation: isolate;
+}
+
+.hero-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 1.5rem;
+    animation: slideIn 1.2s ease-out;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    animation: slideIn 1.4s ease-out 0.3s both;
+}
+
+.hero-quote {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    opacity: 0.85;
+    animation: slideIn 1.6s ease-out 0.6s both;
+}
+
+.cta-button {
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    padding: 1rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow-bold);
+}
+
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(178, 34, 34, 0.5);
+    color: var(--text-light);
+}
+
+.section-padding {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 3.5rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    width: 120px;
+    height: 5px;
+    background: var(--gradient-primary);
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.pillar-card {
+    background: #1e1e1e;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-left: 6px solid var(--primary-color);
+    color: var(--text-light);
+}
+
+.pillar-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-bold);
+}
+
+.pillar-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+.pillar-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.schedule-container {
+    background: var(--gradient-secondary);
+    color: var(--text-light);
+    border-radius: 16px;
+    padding: 3rem;
+    margin: 3rem 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.schedule-day {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.schedule-day:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(8px);
+}
+
+.day-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.nutrition-table {
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    margin: 2rem 0;
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+.table-header {
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    padding: 1.5rem;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+}
+
+.meal-row {
+    padding: 1.5rem;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s ease;
+}
+
+.meal-row:hover {
+    background: #2a2a2a;
+}
+
+.meal-time {
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.75rem;
+}
+
+.floating-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(18, 18, 18, 0.96);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    transition: background 0.3s ease;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+    transform: translateY(-2px);
+}
+
+.progress-tracker {
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+    box-shadow: var(--shadow-bold);
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin: 0.75rem 0;
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: scale(1.03);
+}
+
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.footer {
+    background: var(--dark-bg);
+    color: var(--text-light);
+    padding: 4rem 0 2rem;
+}
+
+.footer-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+/* Animaciones Mejoradas */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes shadowPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.4); }
+    70% { box-shadow: 0 0 0 20px rgba(255, 165, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0); }
+}
+
+@keyframes glowingBorder {
+    0% { border-color: var(--accent-color); }
+    50% { border-color: var(--primary-color); }
+    100% { border-color: var(--accent-color); }
+}
+
+@keyframes victoryPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Shadow Self System Styles */
+.shadow-battle-card {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    border: 3px solid var(--accent-color);
+    border-radius: 16px;
+    padding: 2rem;
+    color: var(--text-light);
+    box-shadow: var(--shadow-bold);
+    margin-bottom: 2rem;
+    animation: shadowPulse 2s infinite;
+}
+
+.shadow-battle-card:hover {
+    transform: translateY(-5px);
+    animation: glowingBorder 2s infinite;
+}
+
+.battle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 165, 0, 0.3);
+}
+
+.shadow-streak {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.shadow-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.shadow-metric {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 165, 0, 0.2);
+}
+
+.shadow-metric:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.metric-name {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.metric-comparison {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.metric-comparison .today {
+    color: #00ff00;
+}
+
+.metric-comparison .shadow {
+    color: var(--accent-color);
+}
+
+.trend-icon {
+    font-size: 1.2rem;
+}
+
+.battle-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(255, 165, 0, 0.3);
+}
+
+.shadow-energy, .shadow-titles {
+    font-weight: bold;
+}
+
+.shadow-victory-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 3px solid var(--accent-color);
+    border-radius: 15px;
+    padding: 2rem;
+    z-index: 3000;
+    color: var(--text-light);
+    text-align: center;
+    animation: victoryPop 0.5s ease-out;
+    box-shadow: 0 0 50px rgba(255, 165, 0, 0.3);
+}
+
+/* Shadow Progress Bar Animation */
+#shadow-progress {
+    transition: width 1s ease-in-out;
+    background: linear-gradient(90deg, #ffa500, #ff4500);
+}
+
+/* Estilos para Notificaciones */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    color: var(--text-light);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: slideIn 0.5s ease forwards;
+}
+
+.notification-success {
+    border-left: 4px solid #28a745;
+}
+
+.notification-warning {
+    border-left: 4px solid #ffc107;
+}
+
+.notification-info {
+    border-left: 4px solid #17a2b8;
+}
+
+/* Estilos para Modal de Meditación */
+.meditation-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(8px);
+}
+
+.meditation-content {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    color: var(--text-light);
+    max-width: 500px;
+    width: 90%;
+}
+
+.breathing-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+    margin: 2rem auto;
+    animation: breathing 8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes breathing {
+    0%, 100% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.4);
+    }
+    50% {
+        transform: scale(1.2);
+        box-shadow: 0 0 30px rgba(255, 165, 0, 0.6);
+    }
+}
+
+.meditation-instruction {
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    color: var(--accent-color);
+}
+
+.meditation-controls {
+    margin-top: 2rem;
+}
+
+/* Animaciones para botones */
+.btn-animate {
+    animation: buttonPop 0.3s ease;
+}
+
+@keyframes buttonPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Mejoras visuales para el gráfico */
+#progress-chart {
+    border-radius: 8px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+#progress-chart:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-bold);
+}
+
+/* Mejoras en sliders */
+.form-range {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.form-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    animation: pulse 2s infinite;
+}
+
+.form-range::-webkit-slider-runnable-track {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* Mejoras en métricas */
+.metric-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.1) 100%);
+    backdrop-filter: blur(4px);
+}
+
+.metric-value {
+    text-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+}

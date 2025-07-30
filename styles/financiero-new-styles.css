@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0b0f13, #1c2026);
+    color: #f0f0f0;
+}
+
+.financial-card {
+    background-color: rgba(25, 41, 61, 0.9);
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+.financial-card:hover {
+    transform: translateY(-3px);
+}
+
+.progress {
+    height: 10px;
+    border-radius: 5px;
+    background-color: #2d3a45;
+}
+.progress-bar {
+    transition: width 0.5s ease;
+}
+
+.savings-goal {
+    background: linear-gradient(135deg, #1c2026, #0b0f13);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.investment-item {
+    border-left: 4px solid #1f6feb;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    transition: background 0.3s ease;
+}
+.investment-item:hover {
+    background: rgba(31, 111, 235, 0.1);
+}
+
+/* Inputs y botones del registro */
+.form-control {
+    background-color: #1c2026;
+    border: 1px solid #365169;
+    color: #f0f0f0;
+}
+.btn-success {
+    background-color: #1f6feb;
+    border: none;
+}
+.btn-success:hover {
+    background-color: #0d419d;
+}
+
+/* ...existing code for otros componentes... */

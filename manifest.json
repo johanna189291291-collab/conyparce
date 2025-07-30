@@ -1,0 +1,50 @@
+{
+    "name": "Guía del Titán",
+    "short_name": "Titán",
+    "description": "Sistema integral de desarrollo personal",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#1a1f25",
+    "theme_color": "#1a1f25",
+    "orientation": "portrait",    "icons": [
+        {
+            "src": "./assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "./assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "./assets/favicon.png",
+            "sizes": "32x32",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],    "shortcuts": [
+        {
+            "name": "Área Física",
+            "url": "./fisica.html",
+            "icons": [{ "src": "./assets/fisica-icon.png", "sizes": "96x96" }]
+        },
+        {
+            "name": "Área Mental",
+            "url": "./pages/pages.html",
+            "icons": [{ "src": "./assets/mental-icon.png", "sizes": "96x96" }]
+        },
+        {
+            "name": "Área Social",
+            "url": "./pages/discord-ui.html",
+            "icons": [{ "src": "./assets/social-icon.png", "sizes": "96x96" }]
+        },
+        {
+            "name": "Área Financiera",
+            "url": "./pages/financiero.html",
+            "icons": [{ "src": "./assets/financiero-icon.png", "sizes": "96x96" }]
+        }
+    ]
+}

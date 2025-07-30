@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Centro de Navegación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .catalog-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 10px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 10px 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            padding: 10px 5px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .catalog-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .catalog-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .catalog-item:hover::before {
+            animation: shimmer 0.6s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        .catalog-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .catalog-item:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .item-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: all 0.3s ease;
+        }
+
+        .catalog-item:hover .item-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .item-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 4px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .item-subtitle {
+            font-size: 0.7rem;
+            color: #a0aec0;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: linear-gradient(45deg, #ff4757, #ff3742);
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        .item-level {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            background: rgba(0,0,0,0.4);
+            color: #ffd700;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        /* Efectos de fondo animados */
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Sección de progreso */
+        .progress-section {
+            padding: 15px;
+            margin: 15px 5px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-title {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: rgba(0,0,0,0.3);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            border-radius: 3px;
+            transition: width 1s ease;
+            animation: progressGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes progressGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(78, 205, 196, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(78, 205, 196, 0.6); }
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #a0aec0;
+        }
+
+        /* Botones de acción rápida */
+        .quick-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-btn:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Efectos especiales */
+        .special-item {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,193,7,0.05));
+            border-color: rgba(255,215,0,0.3);
+            animation: specialGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes specialGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+            50% { box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+        }
+
+        /* Responsive para pantallas muy pequeñas */
+        @media (max-width: 320px) {
+            .catalog-grid {
+                gap: 6px;
+                padding: 8px 3px;
+            }
+
+            .item-icon {
+                font-size: 1.8rem;
+            }
+
+            .item-title {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="catalog-container">
+        <!-- Formas flotantes de fondo -->
+        <div class="floating-shapes">
+            <div class="shape">🌟</div>
+            <div class="shape">💎</div>
+            <div class="shape">⚡</div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Centro de Control</h1>
+            <p>Tu hub de navegación principal</p>
+        </div>
+
+        <!-- Sección de progreso -->
+        <div class="progress-section">
+            <div class="progress-title">Progreso General</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%"></div>
+            </div>
+            <div class="progress-stats">
+                <span>Nivel 8</span>
+                <span>65% Completado</span>
+                <span>1,250 XP</span>
+            </div>
+        </div>
+
+        <!-- Grid de catálogo -->
+        <div class="catalog-grid">
+            <div class="catalog-item special-item" onclick="window.location.href='rankings.html'">
+                <div class="item-badge">NUEVO</div>
+                <div class="item-level">★ 5</div>
+                <div class="item-icon">🏆</div>
+                <div class="item-title">Competencia</div>
+                <div class="item-subtitle">Ranking Global</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='biblioteca.html'">
+                <div class="item-level">★ 3</div>
+                <div class="item-icon">📚</div>
+                <div class="item-title">Biblioteca</div>
+                <div class="item-subtitle">45 recursos</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='centro-estudio.html'">
+                <div class="item-badge">HOT</div>
+                <div class="item-level">★ 4</div>
+                <div class="item-icon">🎓</div>
+                <div class="item-title">Centro de Estudio</div>
+                <div class="item-subtitle">8 cursos activos</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='creatividad.html'">
+                <div class="item-level">★ 2</div>
+                <div class="item-icon">🎨</div>
+                <div class="item-title">Creatividad</div>
+                <div class="item-subtitle">23 proyectos</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='analytics.html'">
+                <div class="item-level">★ 4</div>
+                <div class="item-icon">📊</div>
+                <div class="item-title">Analytics</div>
+                <div class="item-subtitle">Dashboard</div>
+            </div>
+
+            <div class="catalog-item special-item" onclick="window.location.href='configuracion.html'">
+                <div class="item-badge">PRO</div>
+                <div class="item-level">★ 5</div>
+                <div class="item-icon">⚙️</div>
+                <div class="item-title">Configuración</div>
+                <div class="item-subtitle">Avanzada</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='discord-ui.html'">
+                <div class="item-level">★ 3</div>
+                <div class="item-icon">👥</div>
+                <div class="item-title">Comunidad</div>
+                <div class="item-subtitle">157 miembros</div>
+            </div>
+
+            <div class="catalog-item" onclick="window.location.href='perfil.html'">
+                <div class="item-badge">BETA</div>
+                <div class="item-level">★ 1</div>
+                <div class="item-icon">👤</div>
+                <div class="item-title">Perfil</div>
+                <div class="item-subtitle">Mi cuenta</div>
+            </div>
+        </div>
+
+        <!-- Botones de acción rápida -->
+        <div class="quick-actions">
+            <button class="quick-btn">🔍 Buscar</button>
+            <button class="quick-btn">⭐ Favoritos</button>
+            <button class="quick-btn">📱 Más Apps</button>
+        </div>
+    </div>
+
+    <script>
+        // Animaciones interactivas
+        document.addEventListener('DOMContentLoaded', function() {
+            const catalogItems = document.querySelectorAll('.catalog-item');
+
+            catalogItems.forEach((item, index) => {
+                // Animación de entrada escalonada
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(30px)';
+                    item.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+
+                // Efecto de click con feedback háptico
+                item.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+
+                    // Vibración en dispositivos móviles
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+
+                    // Efecto de partículas
+                    createParticles(this);
+                });
+            });
+
+            // Actualizar progreso animado
+            setTimeout(() => {
+                const progressFill = document.querySelector('.progress-fill');
+                progressFill.style.width = '0%';
+                setTimeout(() => {
+                    progressFill.style.width = '65%';
+                }, 500);
+            }, 1000);
+        });
+
+        // Sistema de partículas para feedback visual
+        function createParticles(element) {
+            const rect = element.getBoundingClientRect();
+            const particles = ['✨', '⭐', '💫', '🌟'];
+
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.position = 'fixed';
+                particle.style.left = rect.left + rect.width/2 + 'px';
+                particle.style.top = rect.top + rect.height/2 + 'px';
+                particle.style.fontSize = '1rem';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                particle.style.transition = 'all 1s ease-out';
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.style.transform = `translate(${(Math.random() - 0.5) * 100}px, ${-50 - Math.random() * 50}px)`;
+                    particle.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+        }
+
+        // Efecto parallax sutil en el scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.1);
+                shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>

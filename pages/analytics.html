@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis del Titán</title>
+    <link rel="stylesheet" href="../styles/analytics-styles.css">
+    <link rel="stylesheet" href="../styles/titan-animations.css">
+    <link rel="stylesheet" href="../styles/mobile-optimizations.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-gold: #FFD700;
+            --soft-white: #F8FAFC;
+        }
+
+        /* Mystical background styles */
+        body.analytics-body {
+            background: linear-gradient(135deg, #0B1426 0%, #000000 100%);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated star particles background */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="analytics-body">
+    <!-- Animated star particles background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <div class="container-fluid">
+        <div class="analytics-wrapper">
+            <!-- Header con estadísticas principales -->
+            <header class="stats-header">
+                <div class="row g-3">
+                    <div class="col-12 col-lg-8">
+                        <div class="stat-card primary-stats">
+                            <div class="user-info">
+                                <img src="../assets/logo.jpg" alt="Avatar" class="avatar-analytics">
+                                <div class="user-details">
+                                    <h2>Arkeon</h2>
+                                    <div class="level-info">
+                                        <span class="level">Nivel 25</span>
+                                        <div class="exp-bar">
+                                            <div class="exp-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span class="exp-text">7,500 / 10,000 EXP</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="attributes-grid">
+                                <div class="attribute">
+                                    <i class="fas fa-fist-raised"></i>
+                                    <span class="attr-value">85</span>
+                                    <span class="attr-name">Fuerza</span>
+                                </div>
+                                <div class="attribute">
+                                    <i class="fas fa-brain"></i>
+                                    <span class="attr-value">92</span>
+                                    <span class="attr-name">Intelecto</span>
+                                </div>
+                                <div class="attribute">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <span class="attr-value">78</span>
+                                    <span class="attr-name">Vitalidad</span>
+                                </div>
+                                <div class="attribute">
+                                    <i class="fas fa-bolt"></i>
+                                    <span class="attr-value">88</span>
+                                    <span class="attr-name">Agilidad</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="stat-card achievement-overview">
+                            <h3><i class="fas fa-trophy"></i> Resumen de Logros</h3>
+                            <div class="achievement-stats">
+                                <div class="achievement-row">
+                                    <span>Logros Totales</span>
+                                    <span class="achievement-count">42/100</span>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="progress-fill" style="width: 42%"></div>
+                                </div>
+                                <div class="recent-achievement">
+                                    <i class="fas fa-star"></i>
+                                    <span>Último: Maestro del Conocimiento</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sección de gráficos -->
+            <section class="analytics-graphs mt-4">
+                <div class="row g-3">
+                    <!-- Gráfico de Progreso -->
+                    <div class="col-12 col-lg-8">
+                        <div class="stat-card">
+                            <h3><i class="fas fa-chart-line"></i> Progreso en el Tiempo</h3>
+                            <div class="chart-container">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gráfico de Habilidades -->
+                    <div class="col-12 col-lg-4">
+                        <div class="stat-card">
+                            <h3><i class="fas fa-chart-radar"></i> Árbol de Habilidades</h3>
+                            <div class="chart-container">
+                                <canvas id="skillsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Estadísticas Detalladas -->
+            <section class="detailed-stats mt-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="stat-card">
+                            <h3><i class="fas fa-calendar-check"></i> Actividad Diaria</h3>
+                            <div class="activity-calendar">
+                                <div class="calendar-grid" id="activityCalendar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="stat-card">
+                            <h3><i class="fas fa-tasks"></i> Objetivos Completados</h3>
+                            <div class="goals-list" id="goalsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Métricas -->
+            <section class="metrics-panel mt-4">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="metric-card">
+                            <i class="fas fa-fire"></i>
+                            <div class="metric-value">15</div>
+                            <div class="metric-label">Racha Actual</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="metric-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="metric-value">132h</div>
+                            <div class="metric-label">Tiempo Total</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="metric-card">
+                            <i class="fas fa-star"></i>
+                            <div class="metric-value">4.8</div>
+                            <div class="metric-label">Puntuación</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="metric-card">
+                            <i class="fas fa-chart-pie"></i>
+                            <div class="metric-value">89%</div>
+                            <div class="metric-label">Efectividad</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtros de Rango de Tiempo (insertados dinámicamente) -->
+            <div id="timeRangeFilters" class="mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="../scripts/analytics.js"></script>
+    <script>
+        // Create animated star particles
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            const starCount = 50;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random positioning and size
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                
+                // Random animation delay
+                star.style.animationDelay = Math.random() * 3 + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Initialize stars when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+        });
+    </script>
+</body>
+</html>

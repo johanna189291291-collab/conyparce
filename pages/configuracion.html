@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configuración de la Guía del Titán">
+    <meta name="theme-color" content="#1a1f25">
+    <title>Configuración | Guía del Titán</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../assets/icon-192.png">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #6C5CE7;
+            --secondary-color: #A29BFE;
+            --accent-color: #00CEC9;
+            --bg-primary: #0D1117;
+            --bg-secondary: #161B22;
+            --bg-tertiary: #21262D;
+            --card-bg: #1C2128;
+            --border-color: #30363D;
+            --text-primary: #F0F6FC;
+            --text-secondary: #8B949E;
+            --text-muted: #6E7681;
+            --success-color: #238636;
+            --warning-color: #F85149;
+            --danger-color: #DA3633;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header moderno con glassmorphism */
+        .config-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-button:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(-2px);
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Container principal */
+        .config-container {
+            padding: 24px 20px;
+            max-width: 480px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* Secciones con diseño moderno */
+        .config-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .config-section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--card-bg));
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        /* Items de configuración */
+        .config-item {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s ease;
+        }
+
+        .config-item:last-child {
+            border-bottom: none;
+        }
+
+        .config-item:hover {
+            background: rgba(108, 92, 231, 0.05);
+        }
+
+        .config-item-label {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .config-item-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Switch moderno */
+        .modern-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .modern-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-secondary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+        }
+
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        input:checked + .switch-slider {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        input:checked + .switch-slider:before {
+            transform: translateX(24px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.4);
+        }
+
+        /* Select moderno */
+        .modern-select {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .modern-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+
+        /* Botones modernos */
+        .modern-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modern-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .danger-button {
+            background: linear-gradient(135deg, var(--danger-color), #FF6B6B);
+        }
+
+        .danger-button:hover {
+            box-shadow: 0 8px 20px rgba(218, 54, 51, 0.3);
+        }
+
+        /* Zona de peligro */
+        .danger-zone {
+            background: linear-gradient(135deg,
+                rgba(218, 54, 51, 0.1),
+                rgba(255, 107, 107, 0.1));
+            border: 2px solid rgba(218, 54, 51, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .danger-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(218, 54, 51, 0.1),
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Info de almacenamiento */
+        .storage-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin: 16px 24px;
+        }
+
+        .storage-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), #00B894);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .storage-details h4 {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .storage-details span {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Footer con info de versión */
+        .version-info {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: var(--bg-secondary);
+            border-radius: 20px 20px 0 0;
+            margin-top: 40px;
+        }
+
+        .version-info h3 {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* Animaciones */
+        .config-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .config-section:nth-child(2) { animation-delay: 0.1s; }
+        .config-section:nth-child(3) { animation-delay: 0.2s; }
+        .config-section:nth-child(4) { animation-delay: 0.3s; }
+        .config-section:nth-child(5) { animation-delay: 0.4s; }
+        .config-section:nth-child(6) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .config-container {
+                padding: 20px 16px;
+            }
+
+            .config-item {
+                padding: 16px 20px;
+            }
+
+            .section-header {
+                padding: 16px 20px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="config-header">
+        <button class="back-button" onclick="history.back()">
+            <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="header-title">Configuración</h1>
+    </div>
+
+    <div class="config-container">
+        <!-- Notificaciones -->
+        <div class="config-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-bell-fill"></i>
+                    Notificaciones
+                </h2>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Notificaciones Push</div>
+                    <div class="config-item-description">Recibe alertas importantes</div>
+                </div>
+                <label class="modern-switch">
+                    <input type="checkbox" id="pushNotifications">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Recordatorios diarios</div>
+                    <div class="config-item-description">Mantén tu progreso constante</div>
+                </div>
+                <label class="modern-switch">
+                    <input type="checkbox" id="dailyReminders">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Sonidos de logros</div>
+                    <div class="config-item-description">Celebra tus éxitos</div>
+                </div>
+                <label class="modern-switch">
+                    <input type="checkbox" id="achievementSounds">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Apariencia -->
+        <div class="config-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-palette-fill"></i>
+                    Apariencia
+                </h2>
+            </div>
+            <div class="config-item">
+                <div class="config-item-label">Tema</div>
+                <select class="modern-select" id="themeSelect">
+                    <option value="system">Sistema</option>
+                    <option value="light">Claro</option>
+                    <option value="dark">Oscuro</option>
+                </select>
+            </div>
+            <div class="config-item">
+                <div class="config-item-label">Fuente</div>
+                <select class="modern-select" id="fontSelect">
+                    <option value="system">Sistema</option>
+                    <option value="serif">Serif</option>
+                    <option value="sans">Sans-serif</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Privacidad -->
+        <div class="config-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Privacidad
+                </h2>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Modo privado</div>
+                    <div class="config-item-description">Oculta tu actividad</div>
+                </div>
+                <label class="modern-switch">
+                    <input type="checkbox" id="privateMode">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Compartir estadísticas</div>
+                    <div class="config-item-description">Ayuda a mejorar la app</div>
+                </div>
+                <label class="modern-switch">
+                    <input type="checkbox" id="shareStats">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Datos y almacenamiento -->
+        <div class="config-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-database-fill"></i>
+                    Datos y almacenamiento
+                </h2>
+            </div>
+            <div class="storage-info">
+                <div class="storage-icon">
+                    <i class="bi bi-hdd-fill"></i>
+                </div>
+                <div class="storage-details">
+                    <h4>Almacenamiento usado</h4>
+                    <span id="storageUsed">0 KB</span>
+                </div>
+            </div>
+            <div class="config-item">
+                <div class="config-item-label">Limpiar caché</div>
+                <button onclick="clearCache()" class="modern-button">
+                    <i class="bi bi-trash3-fill"></i>
+                    Limpiar
+                </button>
+            </div>
+        </div>
+
+        <!-- Zona de peligro -->
+        <div class="config-section danger-zone">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Zona de peligro
+                </h2>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Restablecer progreso</div>
+                    <div class="config-item-description">Elimina todo tu progreso</div>
+                </div>
+                <button onclick="confirmReset()" class="modern-button danger-button">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Resetear
+                </button>
+            </div>
+            <div class="config-item">
+                <div>
+                    <div class="config-item-label">Eliminar cuenta</div>
+                    <div class="config-item-description">Acción irreversible</div>
+                </div>
+                <button onclick="confirmDelete()" class="modern-button danger-button">
+                    <i class="bi bi-person-x-fill"></i>
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="version-info">
+        <h3>Guía del Titán</h3>
+        <div class="version-badge">v1.0.0</div>
+        <p style="margin-top: 12px;">© 2025 Todos los derechos reservados</p>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Variables para almacenamiento
+        let userPreferences = {};
+
+        // Función para cargar las preferencias guardadas
+        function loadPreferences() {
+            try {
+                userPreferences = JSON.parse(localStorage.getItem('userPreferences')) || {};
+            } catch (e) {
+                userPreferences = {};
+            }
+
+            // Cargar estados de los switches con animación
+            setTimeout(() => {
+                document.getElementById('pushNotifications').checked = userPreferences.pushNotifications ?? true;
+                document.getElementById('dailyReminders').checked = userPreferences.dailyReminders ?? true;
+                document.getElementById('achievementSounds').checked = userPreferences.achievementSounds ?? true;
+                document.getElementById('privateMode').checked = userPreferences.privateMode ?? false;
+                document.getElementById('shareStats').checked = userPreferences.shareStats ?? true;
+
+                // Cargar selecciones
+                document.getElementById('themeSelect').value = userPreferences.theme || 'system';
+                document.getElementById('fontSelect').value = userPreferences.font || 'system';
+            }, 300);
+
+            // Calcular almacenamiento usado
+            calculateStorageUsed();
+        }
+
+        // Función para guardar preferencias con feedback visual
+        function savePreferences() {
+            userPreferences = {
+                pushNotifications: document.getElementById('pushNotifications').checked,
+                dailyReminders: document.getElementById('dailyReminders').checked,
+                achievementSounds: document.getElementById('achievementSounds').checked,
+                privateMode: document.getElementById('privateMode').checked,
+                shareStats: document.getElementById('shareStats').checked,
+                theme: document.getElementById('themeSelect').value,
+                font: document.getElementById('fontSelect').value
+            };
+
+            try {
+                localStorage.setItem('userPreferences', JSON.stringify(userPreferences));
+                applyPreferences(userPreferences);
+
+                // Feedback visual sutil
+                showToast('Preferencias guardadas');
+            } catch (e) {
+                showToast('Error al guardar preferencias', 'error');
+            }
+        }
+
+        // Función para aplicar preferencias
+        function applyPreferences(preferences) {
+            // Aplicar tema
+            document.body.className = preferences.theme || 'system';
+
+            // Aplicar fuente
+            const fontMap = {
+                'system': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+                'serif': 'Georgia, "Times New Roman", serif',
+                'sans': 'Arial, Helvetica, sans-serif'
+            };
+
+            document.body.style.fontFamily = fontMap[preferences.font] || fontMap.system;
+        }
+
+        // Calcular almacenamiento usado
+        function calculateStorageUsed() {
+            let total = 0;
+            try {
+                for (let key in localStorage) {
+                    if (localStorage.hasOwnProperty(key)) {
+                        total += localStorage[key].length;
+                    }
+                }
+            } catch (e) {
+                total = 0;
+            }
+
+            const sizeKB = (total / 1024).toFixed(2);
+            const element = document.getElementById('storageUsed');
+
+            // Animación del contador
+            animateCounter(element, 0, parseFloat(sizeKB), ' KB');
+        }
+
+        // Animación para el contador
+        function animateCounter(element, start, end, suffix) {
+            const duration = 1000;
+            const startTime = Date.now();
+
+            function update() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const current = start + (end - start) * easeOutCubic(progress);
+
+                element.textContent = current.toFixed(2) + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            update();
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ?
+                    'linear-gradient(135deg, var(--danger-color), #FF6B6B)' :
+                    'linear-gradient(135deg, var(--success-color), #00B894)'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: 500;
+                z-index: 10000;
+                transform: translateX(300px);
+                transition: transform 0.3s ease;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            `;
+            toast.textContent = message;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.style.transform = 'translateX(0)', 100);
+            setTimeout(() => toast.style.transform = 'translateX(300px)', 2500);
+            setTimeout(() => document.body.removeChild(toast), 3000);
+        }
+
+        // Limpiar caché con confirmación moderna
+        function clearCache() {
+            const confirmation = confirm('¿Estás seguro de que quieres limpiar el caché?\n\nEsta acción mejorará el rendimiento de la aplicación.');
+
+            if (confirmation) {
+                try {
+                    // Simular limpieza de caché
+                    localStorage.removeItem('cache');
+                    localStorage.removeItem('tempData');
+
+                    showToast('Caché limpiado correctamente');
+                    calculateStorageUsed();
+                } catch (e) {
+                    showToast('Error al limpiar el caché', 'error');
+                }
+            }
+        }
+
+        // Confirmar reset con diálogo mejorado
+        function confirmReset() {
+            const confirmation = confirm('⚠️ ADVERTENCIA\n\n¿Estás seguro de que quieres restablecer todo tu progreso?\n\nEsta acción:\n• Eliminará todos tus logros\n• Borrará tu historial\n• Mantendrá tus preferencias\n\nEsta acción no se puede deshacer.');
+
+            if (confirmation) {
+                try {
+                    // Mantener preferencias pero eliminar progreso
+                    const preferences = localStorage.getItem('userPreferences');
+                    localStorage.clear();
+                    if (preferences) {
+                        localStorage.setItem('userPreferences', preferences);
+                    }
+
+                    showToast('Progreso restablecido correctamente');
+
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                } catch (e) {
+                    showToast('Error al restablecer el progreso', 'error');
+                }
+            }
+        }
+
+        // Confirmar eliminación de cuenta
+        function confirmDelete() {
+            const confirmation = confirm('🚨 ELIMINACIÓN DE CUENTA\n\n¿Estás COMPLETAMENTE seguro de que quieres eliminar tu cuenta?\n\nEsta acción:\n• Eliminará TODOS tus datos\n• No se puede deshacer\n• Cerrará la sesión inmediatamente');
+
+            if (confirmation) {
+                const finalConfirmation = prompt('Para confirmar la eliminación, escribe exactamente:\nELIMINAR MI CUENTA');
+
+                if (finalConfirmation === 'ELIMINAR MI CUENTA') {
+                    try {
+                        localStorage.clear();
+                        showToast('Cuenta eliminada correctamente');
+
+                        setTimeout(() => {
+                            window.location.href = '../index.html';
+                        }, 2000);
+                    } catch (e) {
+                        showToast('Error al eliminar la cuenta', 'error');
+                    }
+                } else if (finalConfirmation !== null) {
+                    showToast('Texto incorrecto. Eliminación cancelada', 'error');
+                }
+            }
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPreferences();
+
+            // Agregar listeners para cambios con debounce
+            const inputs = document.querySelectorAll('input[type="checkbox"], select');
+            let timeout;
+
+            inputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(savePreferences, 300);
+                });
+            });
+
+            // Efectos de hover mejorados
+            const configItems = document.querySelectorAll('.config-item');
+            configItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                });
+
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        // Prevenir zoom en inputs en iOS
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

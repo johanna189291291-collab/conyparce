@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Camino de Aprendizaje</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            position: relative;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header */
+        .header-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px 15px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .xp-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .xp-progress {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            height: 100%;
+            width: 65%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            padding: 20px 15px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .english-icon { background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%); }
+        .math-icon { background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); }
+        .probability-icon { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+        /* Learning Path */
+        .path-container {
+            padding: 20px 15px;
+            position: relative;
+        }
+
+        .path-title {
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .learning-path {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .path-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, 
+                #4facfe 0%, 
+                #00f2fe 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #ffd89b 100%);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .path-node {
+            position: relative;
+            z-index: 2;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 3px solid;
+            transition: all 0.3s ease;
+        }
+
+        .path-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .node-completed {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+        }
+
+        .node-current {
+            border-color: #f093fb;
+            background: linear-gradient(135deg, #fff0f8 0%, #fce4ec 100%);
+            animation: pulse 2s infinite;
+        }
+
+        .node-locked {
+            border-color: #ddd;
+            background: #f8f9fa;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3); }
+            50% { box-shadow: 0 15px 40px rgba(240, 147, 251, 0.5); }
+            100% { box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3); }
+        }
+
+        .node-icon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .level-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .level-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .level-description {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .progress-section {
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress {
+            height: 6px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            transition: width 0.5s ease;
+        }
+
+        .rewards-section {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reward-badge {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .character-section {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .character {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .tag-english { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
+        .tag-math { background: rgba(78, 205, 196, 0.2); color: #4ecdc4; }
+        .tag-probability { background: rgba(168, 237, 234, 0.2); color: #44a08d; }
+
+        .daily-challenge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .challenge-timer {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .streak-counter {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float-particle 8s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10px) rotate(360deg); opacity: 0; }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 999;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            padding: 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 375px) {
+            .path-node {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .level-number {
+                font-size: 20px;
+            }
+            
+            .level-title {
+                font-size: 14px;
+            }
+            
+            .level-description {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="profile-card">
+                <div class="d-flex align-items-center">
+                    <div class="avatar">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mb-1 fw-bold text-dark">Mi Aventura</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="level-badge" id="mainLevel">Nivel 0</span>
+                            <span class="streak-counter ms-2"><i class="fas fa-fire"></i> 0 días</span>
+                        </div>
+                        <div class="xp-bar">
+                            <div class="xp-progress" id="mainXpBar" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted" id="mainXpText">0 / 10 XP</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container" id="statsContainer">
+            <!-- Las tarjetas de estadísticas se generarán dinámicamente con JS -->
+        </div>
+
+        <!-- Daily Challenge -->
+        <div class="daily-challenge">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="fw-bold mb-1"><i class="fas fa-trophy me-2"></i>Desafío Diario</h6>
+                    <p class="mb-2 small">Completa 8 lecciones hoy</p>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-warning" id="dailyProgressBar" style="width: 0%"></div>
+                    </div>
+                    <span id="dailyProgressText" style="font-size:12px; color:#fff;">0 / 8</span>
+                </div>
+                <div class="text-end">
+                    <div class="challenge-timer">
+                        <i class="fas fa-clock me-1"></i><span id="challengeTimer">14:32:18</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Path -->
+        <div class="path-container">
+            <h2 class="path-title">
+                <i class="fas fa-mountain me-2"></i>Mi Camino de Conquista
+            </h2>
+            <div class="learning-path" id="learningPath">
+                <div class="path-line"></div>
+                <!-- Los niveles se generarán dinámicamente con JS -->
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="centro-estudio.html" class="nav-item active">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Centro de Estudio</span>
+            </a>
+            <a href="rankings.html" class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span>Competencia</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <i class="fas fa-images"></i>
+                <span>Galería</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer style="background:rgba(255,255,255,0.95);padding:16px 0;text-align:center;font-size:13px;color:#888;margin-top:40px;">
+            &copy; 2025 Mi Camino de Aprendizaje. Todos los derechos reservados.
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+// Definición de los 7 niveles (actualizado: 3 primeros independientes y horizontales)
+const levels = [
+    {
+        number: 1,
+        title: 'Explorador de Probabilidad',
+        description: 'Aprende los conceptos básicos de probabilidad y su aplicación.',
+        tags: [ { text: 'Probabilidad', class: 'tag-probability' } ],
+        total: 15,
+        icon: 'fa-dice',
+        color: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+        rewards: [ { icon: 'fa-gem', text: '100 XP' } ]
+    },
+    {
+        number: 2,
+        title: 'Aventurero del Cálculo',
+        description: 'Domina los fundamentos del cálculo diferencial e integral.',
+        tags: [ { text: 'Cálculo', class: 'tag-math' } ],
+        total: 25,
+        icon: 'fa-square-root-alt',
+        color: 'linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%)',
+        rewards: [ { icon: 'fa-gem', text: '120 XP' } ]
+    },
+    {
+        number: 3,
+        title: 'TRW: The Real World',
+        description: 'Domina habilidades prácticas y mindset para el mundo real.',
+        tags: [ { text: 'TRW', class: 'tag-english' } ],
+        total: 25,
+        icon: 'fa-globe',
+        color: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+        rewards: [ { icon: 'fa-gem', text: '130 XP' } ]
+    },
+    {
+        number: 4,
+        title: 'Cronista Histórico',
+        description: 'Conoce los eventos y personajes clave de la historia.',
+        tags: [ { text: 'Historia', class: 'tag-math' } ],
+        total: 2,
+        icon: 'fa-landmark',
+        color: 'linear-gradient(135deg, #ffd89b 0%, #19547b 100%)',
+        rewards: [ { icon: 'fa-gem', text: '115 XP' } ]
+    },
+    {
+        number: 5,
+        title: 'Navegante Informático',
+        description: 'Aprende fundamentos de informática y programación.',
+        tags: [ { text: 'Informática', class: 'tag-math' } ],
+        total: 3,
+        icon: 'fa-laptop-code',
+        color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        rewards: [ { icon: 'fa-gem', text: '130 XP' } ]
+    },
+    {
+        number: 6,
+        title: 'Comunicador en Inglés',
+        description: 'Desarrolla habilidades de inglés básico e intermedio.',
+        tags: [ { text: 'Inglés', class: 'tag-english' } ],
+        total: 5,
+        icon: 'fa-language',
+        color: 'linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%)',
+        rewards: [ { icon: 'fa-gem', text: '140 XP' } ]
+    },
+    {
+        number: 7,
+        title: 'Explorador Algebraico',
+        description: 'Álgebra lineal y sistemas de ecuaciones conquistados.',
+        tags: [ { text: 'Álgebra Lineal', class: 'tag-math' }, { text: 'Matrices', class: 'tag-math' } ],
+        total: 5,
+        icon: 'fa-superscript',
+        color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        rewards: [ { icon: 'fa-medal', text: 'Conquistado' } ]
+    }
+];
+
+    // Cargar progreso de localStorage o inicializar
+    let progress = JSON.parse(localStorage.getItem('learningProgress')) || levels.map(lvl => 0);
+
+    function saveProgress() {
+        localStorage.setItem('learningProgress', JSON.stringify(progress));
+    }
+
+    function updateMainAdventure() {
+        // Cada hora (lección) suma 1 XP, cada 10 XP sube 1 nivel
+        let totalXp = progress.reduce((a, b) => a + b, 0);
+        let level = Math.floor(totalXp / 10);
+        let xpInLevel = totalXp % 10;
+        let nextLevelXp = 10;
+        document.getElementById('mainLevel').textContent = `Nivel ${level}`;
+        document.getElementById('mainXpBar').style.width = `${(xpInLevel/nextLevelXp)*100}%`;
+        document.getElementById('mainXpText').textContent = `${xpInLevel} / ${nextLevelXp} XP`;
+    }
+
+    // Desafío Diario
+function getTodayKey() {
+    const d = new Date();
+    return `lessons_${d.getFullYear()}_${d.getMonth()}_${d.getDate()}`;
+}
+function addLessonToday() {
+    const key = getTodayKey();
+    let count = parseInt(localStorage.getItem(key) || '0', 10);
+    count++;
+    localStorage.setItem(key, count);
+    return count;
+}
+function getLessonsToday() {
+    const key = getTodayKey();
+    return parseInt(localStorage.getItem(key) || '0', 10);
+}
+function updateDailyChallenge() {
+    const today = getLessonsToday();
+    const goal = 8;
+    const percent = Math.min(100, Math.round((today/goal)*100));
+    document.getElementById('dailyProgressBar').style.width = percent + '%';
+    document.getElementById('dailyProgressText').textContent = `${today} / ${goal}`;
+}
+
+function getStreak() {
+    return parseInt(localStorage.getItem('streak') || '0', 10);
+}
+function getLastStreakDate() {
+    return localStorage.getItem('lastStreakDate') || '';
+}
+function setStreak(streak, date) {
+    localStorage.setItem('streak', streak);
+    localStorage.setItem('lastStreakDate', date);
+}
+function updateStreak() {
+    const today = new Date();
+    const todayStr = today.toISOString().slice(0, 10);
+    const lastDate = getLastStreakDate();
+    const lessons = getLessonsToday();
+    let streak = getStreak();
+    if (lessons >= 4) {
+        if (lastDate === '') {
+            streak = 1;
+        } else {
+            const last = new Date(lastDate);
+            const diff = Math.floor((today - last) / (1000 * 60 * 60 * 24));
+            if (diff === 1) {
+                streak++;
+            } else if (diff > 1) {
+                streak = 1;
+            }
+        }
+        setStreak(streak, todayStr);
+    } else if (lastDate !== todayStr) {
+        // Si no cumple el reto hoy y cambia el día, se reinicia la racha
+        const last = new Date(lastDate);
+        const diff = Math.floor((today - last) / (1000 * 60 * 60 * 24));
+        if (diff > 0) {
+            streak = 0;
+            setStreak(streak, lastDate);
+        }
+    }
+    document.querySelector('.streak-counter').innerHTML = `<i class="fas fa-fire"></i> ${streak} días`;
+}
+
+    function renderStats() {
+        // Índices de niveles para cada área
+        const trwIdx = [2]; // Solo nivel 3 (índice base 0)
+        const mathIdx = [1, 4, 6];  // Niveles 2, 5, 7
+        const probIdx = [0]; // Solo nivel 1
+
+        // Calcular progreso y nivel para cada área
+        function calcArea(idxArr) {
+            let total = 0, done = 0, lvl = 0;
+            idxArr.forEach(i => {
+                total += levels[i].total;
+                done += progress[i];
+                if (progress[i] >= levels[i].total) lvl++;
+            });
+            return { percent: total > 0 ? Math.round((done/total)*100) : 0, lvl: lvl };
+        }
+        const trw = calcArea(trwIdx);
+        const math = calcArea(mathIdx);
+        const prob = calcArea(probIdx);
+
+        document.getElementById('statsContainer').innerHTML = `
+        <div class="row g-3">
+            <div class="col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon probability-icon mx-auto">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Probabilidad</h6>
+                    <p class="text-muted mb-0 small">Nivel ${prob.lvl}</p>
+                    <div class="progress mt-2" style="height: 4px;">
+                        <div class="progress-bar" style="width: ${prob.percent}%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon math-icon mx-auto">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Matemáticas</h6>
+                    <p class="text-muted mb-0 small">Nivel ${math.lvl}</p>
+                    <div class="progress mt-2" style="height: 4px;">
+                        <div class="progress-bar" style="width: ${math.percent}%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon english-icon mx-auto" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">TRW</h6>
+                    <p class="text-muted mb-0 small">Nivel ${trw.lvl}</p>
+                    <div class="progress mt-2" style="height: 4px;">
+                        <div class="progress-bar" style="width: ${trw.percent}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function renderLearningPath() {
+        const path = document.getElementById('learningPath');
+        path.innerHTML = '';
+        // PRIMERA FILA: los tres primeros niveles independientes
+        let allFirstThreeCompleted = progress[0] >= levels[0].total && progress[1] >= levels[1].total && progress[2] >= levels[2].total;
+        path.innerHTML += '<div class="d-flex flex-row justify-content-center gap-3 mb-4">' +
+            levels.slice(0,3).map((level, idx) => {
+                let state = '';
+                if (progress[idx] >= level.total) {
+                    state = 'node-completed';
+                } else {
+                    state = 'node-current';
+                }
+                const current = typeof progress[idx] === 'number' ? progress[idx] : 0;
+                const percent = Math.min(100, Math.round((current/level.total)*100));
+                const tags = level.tags.map(tag => `<span class=\"subject-tag ${tag.class}\">${tag.text}</span>`).join(' ');
+                const rewards = level.rewards.map(rw => `<span class=\"reward-badge\"><i class=\"fas ${rw.icon} me-1\"></i>${rw.text}</span>`).join(' ');
+                return `
+                <div class=\"path-node ${state}\" data-idx=\"${idx}\" style=\"max-width:260px;min-width:200px;\">
+                    <div class=\"node-icon\" style=\"background:${level.color}\"><i class=\"fas ${level.icon}\"></i></div>
+                    <div class=\"level-number\">${level.number}</div>
+                    <div class=\"level-title\">${level.title}</div>
+                    <div class=\"level-description\">${level.description}</div>
+                    <div>${tags}</div>
+                    <div class=\"progress-section\">
+                        <div class=\"progress-label\"><span>${current} / ${level.total}h</span><span>${percent}%</span></div>
+                        <div class=\"progress\"><div class=\"progress-bar\" style=\"width:${percent}%;\"></div></div>
+                    </div>
+                    <div class=\"rewards-section\">${rewards}</div>
+                    <div class=\"d-flex justify-content-between mt-2\">
+                        <button class=\"btn btn-success btn-sm\" onclick=\"advanceLevel(${idx})\"><i class=\"fas fa-plus\"></i></button>
+                        <button class=\"btn btn-danger btn-sm\" onclick=\"undoLevel(${idx})\"><i class=\"fas fa-minus\"></i></button>
+                    </div>
+                </div>`;
+            }).join('') + '</div>';
+        // RESTO DEL CAMINO: solo se desbloquean si los tres primeros están completos
+        levels.slice(3).forEach((level, idx) => {
+            let realIdx = idx + 3;
+            let state = '';
+            if (!allFirstThreeCompleted) {
+                state = 'node-locked';
+            } else if (progress[realIdx] >= level.total) {
+                state = 'node-completed';
+            } else if (realIdx === 3 || progress[realIdx-1] >= levels[realIdx-1].total) {
+                state = 'node-current';
+            } else {
+                state = 'node-locked';
+            }
+            const current = typeof progress[realIdx] === 'number' ? progress[realIdx] : 0;
+            const percent = Math.min(100, Math.round((current/level.total)*100));
+            const tags = level.tags.map(tag => `<span class=\"subject-tag ${tag.class}\">${tag.text}</span>`).join(' ');
+            const rewards = level.rewards.map(rw => `<span class=\"reward-badge\"><i class=\"fas ${rw.icon} me-1\"></i>${rw.text}</span>`).join(' ');
+            path.innerHTML += `
+            <div class=\"path-node ${state}\" data-idx=\"${realIdx}\">
+                <div class=\"node-icon\" style=\"background:${level.color}\"><i class=\"fas ${level.icon}\"></i></div>
+                <div class=\"level-number\">${level.number}</div>
+                <div class=\"level-title\">${level.title}</div>
+                <div class=\"level-description\">${level.description}</div>
+                <div>${tags}</div>
+                <div class=\"progress-section\">
+                    <div class=\"progress-label\"><span>${current} / ${level.total}h</span><span>${percent}%</span></div>
+                    <div class=\"progress\"><div class=\"progress-bar\" style=\"width:${percent}%;\"></div></div>
+                </div>
+                <div class=\"rewards-section\">${rewards}</div>
+                <div class=\"d-flex justify-content-between mt-2\">
+                    <button class=\"btn btn-success btn-sm\" onclick=\"advanceLevel(${realIdx})\"><i class=\"fas fa-plus\"></i></button>
+                    <button class=\"btn btn-danger btn-sm\" onclick=\"undoLevel(${realIdx})\"><i class=\"fas fa-minus\"></i></button>
+                </div>
+            </div>`;
+        });
+        updateMainAdventure();
+        updateDailyChallenge();
+        updateStreak();
+    }
+
+    window.advanceLevel = function(idx) {
+        if (progress[idx] < levels[idx].total) {
+            progress[idx]++;
+            saveProgress();
+            addLessonToday();
+            renderLearningPath();
+            renderStats();
+            showLevelAnimation(idx);
+        }
+    }
+    window.undoLevel = function(idx) {
+        if (progress[idx] > 0) {
+            progress[idx]--;
+            saveProgress();
+            renderLearningPath();
+            renderStats();
+        }
+    }
+
+    function showLevelAnimation(idx) {
+        const node = document.querySelector(`.path-node[data-idx='${idx}']`);
+        if (node) {
+            node.classList.add('animate__animated', 'animate__tada');
+            setTimeout(() => node.classList.remove('animate__animated', 'animate__tada'), 1000);
+        }
+    }
+
+    // Cargar animaciones animate.css
+    const animateCss = document.createElement('link');
+    animateCss.rel = 'stylesheet';
+    animateCss.href = 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css';
+    document.head.appendChild(animateCss);
+
+    // Utilidad: Formatear número con ceros a la izquierda
+function padNumber(num, size) {
+    let s = String(num);
+    while (s.length < size) s = '0' + s;
+    return s;
+}
+
+// Utilidad: Mostrar notificación toast
+function showToast(message, type = 'success') {
+    let toast = document.createElement('div');
+    toast.className = `toast align-items-center text-bg-${type} border-0 show position-fixed top-0 end-0 m-3`;
+    toast.style.zIndex = 3000;
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Utilidad: Resetear todo el progreso (con confirmación)
+function resetProgress() {
+    if (confirm('¿Seguro que quieres reiniciar todo tu progreso?')) {
+        progress = levels.map(lvl => 0);
+        saveProgress();
+        localStorage.removeItem('streak');
+        localStorage.removeItem('lastStreakDate');
+        // Limpiar progreso diario
+        Object.keys(localStorage).forEach(key => {
+            if (key.startsWith('lessons_')) localStorage.removeItem(key);
+        });
+        renderLearningPath();
+        renderStats();
+        updateMainAdventure();
+        updateDailyChallenge();
+        updateStreak();
+        showToast('¡Progreso reiniciado!', 'danger');
+    }
+}
+
+// Utilidad: Exportar progreso a JSON
+function exportProgress() {
+    const data = {
+        progress,
+        streak: getStreak(),
+        lastStreakDate: getLastStreakDate()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'progreso_centro_estudio.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Progreso exportado', 'info');
+}
+
+// Utilidad: Importar progreso desde JSON
+function importProgress(evt) {
+    const file = evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (Array.isArray(data.progress) && data.progress.length === levels.length) {
+                progress = data.progress;
+                saveProgress();
+                if (data.streak) localStorage.setItem('streak', data.streak);
+                if (data.lastStreakDate) localStorage.setItem('lastStreakDate', data.lastStreakDate);
+                renderLearningPath();
+                renderStats();
+                updateMainAdventure();
+                updateDailyChallenge();
+                updateStreak();
+                showToast('Progreso importado', 'success');
+            } else {
+                showToast('Archivo inválido', 'danger');
+            }
+        } catch {
+            showToast('Error al importar', 'danger');
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Agregar botones de utilidad al footer
+(function addUtilityButtons() {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const container = document.createElement('div');
+    container.className = 'mb-2';
+    container.innerHTML = `
+        <button class="btn btn-outline-danger btn-sm me-2" onclick="resetProgress()">Reiniciar Progreso</button>
+        <button class="btn btn-outline-primary btn-sm me-2" onclick="exportProgress()">Exportar</button>
+        <label class="btn btn-outline-success btn-sm mb-0">
+            Importar <input type="file" accept="application/json" style="display:none" onchange="importProgress(event)">
+        </label>
+    `;
+    footer.parentNode.insertBefore(container, footer);
+})();
+
+    // Timer para mostrar el tiempo restante hasta la medianoche (reset del desafío diario)
+function updateChallengeTimer() {
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const diff = tomorrow - now;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('challengeTimer').textContent = `${padNumber(hours,2)}:${padNumber(minutes,2)}:${padNumber(seconds,2)}`;
+}
+setInterval(updateChallengeTimer, 1000);
+updateChallengeTimer();
+
+    // Render inicial
+    renderLearningPath();
+    renderStats();
+    updateMainAdventure();
+    updateDailyChallenge();
+    updateStreak();
+    </script>
+</body>
+</html>
