@@ -14,7 +14,7 @@ function generateTestLicense(email = 'test@example.com', expirationDays = 30) {
     // Payload con los datos requeridos
     const payload = {
         usuario: email,
-        producto: "guia-titan",
+        producto: "conyparce",
         expira: new Date(Date.now() + (expirationDays * 24 * 60 * 60 * 1000)).toISOString().split('T')[0]
     };
 
