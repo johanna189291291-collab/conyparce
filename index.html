@@ -1,1090 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistema integral de desarrollo personal">
-    <meta name="theme-color" content="#1a1f25">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Guía del Titán">
-    <title>Guía del Titán</title>
-    
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-    <link rel="shortcut icon" href="assets/favicon.ico">
-    
-    <script src="scripts/license.js"></script>
-    <script>
-        // Redireccionar según el estado de la licencia
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                console.log('Verificando estado de licencia...');
-                if (licenseManager.hasValidLicense()) {
-                    console.log('Licencia válida encontrada');
-                    // Mostrar el contenido principal directamente
-                    document.body.style.display = 'block';
-                } else {
-                    console.log('No se encontró licencia válida, redirigiendo a activación...');
-                    window.location.href = 'activation.html';
-                }
-            } catch (error) {
-                console.error('Error al verificar licencia:', error);
-                window.location.href = 'activation.html';
-            }
-        });
-    </script>
-    <!-- Estilos -->
-    <link rel="stylesheet" href="styles/diseño.css">
-    <link rel="stylesheet" href="styles/responsive.css">
-    <!-- Scripts -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="scripts/titan-interactive.js"></script>
-    <script src="scripts/progress-system.js"></script>
-    <script src="scripts/game-state.js"></script>
-    <!-- CRUD System -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="styles/crud-styles.css">
-    <script src="scripts/card-manager.js"></script>
-    <script src="scripts/enhanced-card-ui.js"></script>
-    <script src="scripts/crud-init.js"></script>
-    <script src="scripts/titan-rewards.js"></script>
-    <style>
-        /* CSS Variables for consistent theming */
-        :root {
-            --primary-gold: #FFD700;
-            --soft-white: #F8FAFC;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Cony — Hecho con el alma</title>
 
-        /* Mystical background styles */
-        body {
-            background: linear-gradient(135deg, #0B1426 0%, #000000 100%);
-            position: relative;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías elegantes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-        /* Animated star particles background */
-        .stars-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
+  <style>
+    :root{
+      --lavender: #EAE6FF;
+      --soft-pink: #F9E6F5;
+      --soft-gold: #F6E7C1;
+      --glass: rgba(255,255,255,0.12);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--soft-pink) 60%, var(--soft-gold) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color: #222;
+    }
 
-        /* CRUD Button Enhancements */
-        .edit-button {
-            opacity: 0.8;
-            transition: all 0.3s ease !important;
-        }
+    /* Hearts animation container is pointer-events none so UI remains accessible */
+    #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+    .heart{
+      position:absolute;bottom:-10vh;width:20px;height:20px;opacity:0;transform:translateY(0) scale(1);
+      animation-name:floatUp;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.15,.9,.24,1);
+      filter:drop-shadow(0 6px 12px rgba(0,0,0,0.06));
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(0) scale(0.9);opacity:0}
+      8%{opacity:1}
+      100%{transform:translateY(-120vh) scale(1.4);opacity:0}
+    }
 
-        .section-header:hover .edit-button {
-            opacity: 1;
-            animation: pulse 2s infinite;
-        }
+    .fancy-underline{display:inline-block;position:relative}
+    .fancy-underline::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:80%;height:3px;background:linear-gradient(90deg,#F6D365,#FBC2EB);border-radius:6px;opacity:0.95}
 
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(255,215,0,0.4);
-            }
-            70% {
-                box-shadow: 0 0 0 10px rgba(255,215,0,0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(255,215,0,0);
-            }
-        }
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.6)}
 
-        .star {
-            position: absolute;
-            background: var(--primary-gold);
-            border-radius: 50%;
-            animation: twinkle 3s infinite ease-in-out;
-        }
+    /* Make sure main card is above hearts */
+    .content-wrapper{position:relative;z-index:10}
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-    </style>
+    /* Small responsive tweaks */
+    @media (max-width:640px){
+      .fancy-underline::after{bottom:-8px;height:2px}
+    }
+  </style>
 </head>
 <body>
-    <script>
-        window.API_BASE_URL = 'http://localhost:5501';
-    </script>
+  <div id="hearts" aria-hidden="true"></div>
 
-    <!-- Animated star particles background -->
-    <div class="stars-container" id="starsContainer"></div>
+  <main class="min-h-screen flex items-center justify-center px-6 py-12 content-wrapper">
+    <div class="w-full max-w-4xl glass p-8 rounded-3xl shadow-xl">
+      <section class="text-center px-6 py-10">
+        <h2 class="text-lg text-gray-700 mb-2" style="font-family: 'Poppins'">🌹 Para Cony</h2>
+        <h1 class="text-3xl md:text-5xl font-semibold text-gray-900 mb-4" style="font-family: 'Playfair Display'">
+          <span class="fancy-underline">Eres la quietud que me devuelve a casa</span>
+        </h1>
 
-    <!-- Progress Overview y Nav Buttons en línea -->
-    <div class="progress-overview-row">
-        <div class="progress-card mb-3">
-            <h2>Progreso del Cronograma</h2>
-            <div class="progress-bar">
-                <div id="cronograma-progress" class="progress-fill progress-fill-initial"></div>
-            </div>
-            <p id="cronograma-progress-text" class="text-center mt-2">0% Completado</p>
+        <p class="max-w-3xl mx-auto text-gray-700 text-base md:text-lg leading-relaxed" style="font-family: 'Poppins'">
+          Cuando el mundo corre sin sentido,<br>
+          tu presencia se vuelve mi pausa,<br>
+          mi refugio en medio del ruido.<br>
+          Eres la certeza que calma mi alma cuando la fe titubea,<br>
+          el suspiro que transforma el cansancio en gratitud.
+        </p>
+
+        <div class="mt-8 max-w-2xl mx-auto">
+          <p class="text-xl md:text-2xl text-gray-900 italic" style="font-family: 'Playfair Display'">
+            En tus manos germina la paciencia,<br>
+            en tu voz se aquieta el caos del día,<br>
+            y en tu risa, la vida recuerda su propósito.<br>
+            Tu mirada no me busca: me reconoce.<br>
+            Mi piel encuentra su ruta cuando roza la tuya,<br>
+            y mi corazón —antes errante— aprende el arte de quedarse.
+          </p>
         </div>
-        <div class="progress-card">
-            <h2>Progreso de Misión Épica</h2>
-            <div class="progress-bar">
-                <div id="epic-progress" class="progress-fill progress-fill-initial"></div>
-            </div>
-            <p id="epic-progress-text" class="text-center mt-2">0% Completado</p>
+
+        <div class="mt-8 flex flex-col md:flex-row items-center justify-center gap-4">
+          <div class="text-center">
+            <div class="text-lg font-medium text-gray-800 mb-3" style="font-family:'Poppins'">💫 Escuchar nuestro cielo</div>
+            <button id="audio-btn" aria-pressed="false" class="relative group inline-flex items-center gap-3 px-6 py-3 rounded-full shadow-md transform transition-all duration-300 bg-gradient-to-r from-pink-300 to-indigo-200 text-gray-900" style="font-family:'Poppins'">
+              <svg id="audio-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="icon-path" d="M5 3v18l15-9L5 3z" fill="currentColor"/></svg>
+              <span id="audio-btn-text" class="text-sm font-medium">💫 Escuchar nuestro cielo</span>
+            </button>
+
+            <audio id="ambient-audio" loop preload="none" style="display:none">
+              <source src="/assets/cony-ambient.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
         </div>
+      </section>
+
+      <section class="mt-8 border-t border-white/10 pt-8">
+        <h3 class="text-xl font-semibold mb-4" style="font-family: 'Playfair Display'">✨ Nuestra conexión</h3>
+        <ul class="space-y-4 text-gray-700">
+          <li class="pl-4 relative before:absolute before:left-0 before:top-3 before:w-2 before:h-2 before:rounded-full before:bg-pink-300">“Cuando te miro, veo el reflejo de todo lo que soñé ser.”</li>
+          <li class="pl-4 relative before:absolute before:left-0 before:top-3 before:w-2 before:h-2 before:rounded-full before:bg-pink-300">“Tu calma me enseña el lenguaje del alma.”</li>
+          <li class="pl-4 relative before:absolute before:left-0 before:top-3 before:w-2 before:h-2 before:rounded-full before:bg-pink-300">“En tus ojos entendí que el amor verdadero no distrae del propósito… lo impulsa.”</li>
+        </ul>
+      </section>
+
+      <footer class="mt-8 text-center text-sm text-gray-600 pt-6 border-t border-white/8" style="font-family: 'Poppins'">
+        Hecho con el alma por Brandon Alexander Burgos Ponce 💫
+      </footer>
     </div>
+  </main>
 
-    <div class="main-container">
-        <h1>Guía del Titán</h1>
-        <p class="text-center text-lg mb-4">Progreso diario para el 1%</p>
+  <!-- Scripts: corazones + audio mejorado -->
+  <script>
+    // Crear corazones sutiles
+    (function createHearts(){
+      const container = document.getElementById('hearts');
+      const count = 26;
+      for(let i=0;i<count;i++){
+        const span = document.createElement('span');
+        span.className = 'heart';
+        const size = Math.round(12 + Math.random()*36);
+        span.style.width = size + 'px';
+        span.style.height = size + 'px';
+        span.style.left = Math.random()*100 + '%';
+        span.style.opacity = (0.45 + Math.random()*0.6).toFixed(2);
+        const delay = (Math.random()*6).toFixed(2) + 's';
+        const dur = (8 + Math.random()*12).toFixed(2) + 's';
+        span.style.animationDelay = delay;
+        span.style.animationDuration = dur;
+        const color1 = '#FAD0C4';
+        const color2 = '#FFD6EA';
+        const svg = `<svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="g_h_${i}" x1="0" x2="1"><stop offset="0" stop-color="${color1}"/><stop offset="1" stop-color="${color2}"/></linearGradient></defs><path fill="url(#g_h_${i})" d="M23.6 2.6c-2.7 0-4.6 1.5-5.6 2.6-.9-1-2.9-2.6-5.6-2.6C6 2.6 2 6.5 2 11.4c0 6.9 10.1 11.6 14 15.6 3.9-4 14-8.7 14-15.6 0-4.9-4-8.8-6.4-8.8z"/></svg>`;
+        span.innerHTML = svg;
+        container.appendChild(span);
+      }
+    })();
 
-        <!-- Split Layout for Routine and Pillars -->
-        <div class="split-container">
-            <div class="left-column">
-                <div id="cronograma-daily">
-                    <h2 class="section-header">
-                        Mi Rutina Diaria (5 AM - 10:30 PM)
-                        <span id="cronograma-progress-count" class="section-progress">Completadas: 0/29</span>
-                    </h2>
-                    <div class="section-content">
-                        <ul>
-                            <li><input type="checkbox" id="cronograma-5am"><label for="cronograma-5am">5:00 AM: Hacer la cama</label></li>
-                            <li><input type="checkbox" id="cronograma-505am"><label for="cronograma-505am">5:05 AM: Oración + Gratitud + Afirmaciones Positivas</label></li>
-                            <li><input type="checkbox" id="cronograma-510am"><label for="cronograma-510am">5:10 AM: Visualización de mi Yo Superior</label></li>
-                            <li><input type="checkbox" id="cronograma-515am"><label for="cronograma-515am">5:15 AM: Técnica Wim Hof + Estiramientos energéticos</label></li>
-                            <li><input type="checkbox" id="cronograma-520am"><label for="cronograma-520am">5:20 AM: Diario de logros y planificación del día</label></li>
-                            <li><input type="checkbox" id="cronograma-540am"><label for="cronograma-540am">5:40 AM: Trote descalzo en ayunas (10 km, playa)</label></li>
-                            <li><input type="checkbox" id="cronograma-640am"><label for="cronograma-640am">6:40 AM: ENTRENAMIENTO FÍSICO (Calistenia + Pesas)</label></li>
-                            <li><input type="checkbox" id="cronograma-650am"><label for="cronograma-650am">6:50 AM: Ducha helada + Mantras tibetanos</label></li>
-                            <li><input type="checkbox" id="cronograma-700am"><label for="cronograma-700am">7:00 AM: Meditación profunda (Expansión de aura)</label></li>
-                            <li><input type="checkbox" id="cronograma-700am-2"><label for="cronograma-700am-2">7:00 AM: Hidratación con electrolitos y limón</label></li>
-                            <li><input type="checkbox" id="cronograma-10am"><label for="cronograma-10am">10:00 AM: TRABAJO INTELIGENTE (Visión Nex/Mente Versátil)</label></li>
-                            <li><input type="checkbox" id="cronograma-11am"><label for="cronograma-11am">11:00 AM: LECTURA Y ESCRITURA (Filosofía, desarrollo personal)</label></li>
-                            <li><input type="checkbox" id="cronograma-1130am"><label for="cronograma-1130am">11:30 AM: NUTRICIÓN CETOGÉNICA (Proteínas + Grasas)</label></li>
-                            <li><input type="checkbox" id="cronograma-1135am"><label for="cronograma-1135am">11:35 AM: Meditación solar (Baño de sol + Respiración)</label></li>
-                            <li><input type="checkbox" id="cronograma-12pm"><label for="cronograma-12pm">12:00 PM: TRABAJO ESTRATÉGICO + Relaciones/Liderazgo</label></li>
-                            <li><input type="checkbox" id="cronograma-1210pm"><label for="cronograma-1210pm">12:10 PM: Descanso activo (Caminata + Reflexión)</label></li>
-                            <li><input type="checkbox" id="cronograma-1240pm"><label for="cronograma-1240pm">12:40 PM: ENTRENAMIENTO BOXEO + Movilidad animal</label></li>
-                            <li><input type="checkbox" id="cronograma-140pm"><label for="cronograma-140pm">1:40 PM: PROYECTOS/ESTUDIOS + Creatividad (Poesía)</label></li>
-                            <li><input type="checkbox" id="cronograma-220pm"><label for="cronograma-220pm">2:20 PM: EDUCACIÓN TÉCNICA (Programación/Ajedrez)</label></li>
-                            <li><input type="checkbox" id="cronograma-3pm"><label for="cronograma-3pm">3:00 PM: Networking estratégico (Llamadas clave)</label></li>
-                            <li><input type="checkbox" id="cronograma-4pm"><label for="cronograma-4pm">4:00 PM: Trabajo financiero (Visión Nex) - Bloque 1</label></li>
-                            <li><input type="checkbox" id="cronograma-7pm"><label for="cronograma-7pm">7:00 PM: Proyectos creativos</label></li>
-                            <li><input type="checkbox" id="cronograma-8pm"><label for="cronograma-8pm">8:00 PM: Trabajo financiero (Visión Nex) - Bloque 2</label></li>
-                            <li><input type="checkbox" id="cronograma-10pm"><label for="cronograma-10pm">10:00 PM: Trabajo financiero (Visión Nex) - Bloque 3</label></li>
-                            <li><input type="checkbox" id="cronograma-1002pm"><label for="cronograma-1002pm">10:02 PM: Revisión y planificación</label></li>
-                            <li><input type="checkbox" id="cronograma-1005pm"><label for="cronograma-1005pm">10:05 PM: Lectura estratégica</label></li>
-                            <li><input type="checkbox" id="cronograma-1010pm"><label for="cronograma-1010pm">10:10 PM: Escritura de legado</label></li>
-                            <li><input type="checkbox" id="cronograma-1020pm"><label for="cronograma-1020pm">10:20 PM: Meditación de gratitud</label></li>
-                            <li><input type="checkbox" id="cronograma-1030pm"><label for="cronograma-1030pm">10:30 PM: Sueño Legendario</label></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="right-column">
-                <div id="pilares-transformacion">
-                    <h2 class="section-header">
-                        1. Pilares de la Transformación
-                    </h2>
-                    <div class="section-content">
-                        <div class="mb-4">
-                            <h3>1.1 Restauración Emocional</h3>
-                            <p>Superar culpa (fumar), fortalecer lazos familiares. <br><strong>Acciones:</strong> afirmaciones, gratitud, redención, ritual de perdón. <br><strong>Impacto:</strong> estabilidad, confianza. <br><strong>Métrica:</strong> ritual D11, 7 frases, 7 actos.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.2 Disciplina Férrea</h3>
-                            <p>Rutina estricta 7 días (5 AM-9 PM). <br><strong>Acciones:</strong> 56 h trabajo, llamadas familiares. <br><strong>Impacto:</strong> confianza cósmica. <br><strong>Métrica:</strong> 7 días “Conquistado”, 50 h.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.3 Inteligencia Estratégica</h3>
-                            <p>Estudio (informática, política, anécdotas). <br><strong>Acciones:</strong> Python, 20 anécdotas, reflexiones. <br><strong>Impacto:</strong> mente atractiva. <br><strong>Métrica:</strong> explicar variables, 3 argumentos, 500 palabras.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.4 Templo Físico</h3>
-                            <p>Fuerza, agilidad, atractivo. <br><strong>Acciones:</strong> 21 rutinas, estética. <br><strong>Impacto:</strong> masculinidad proyectada. <br><strong>Métrica:</strong> 750 repeticiones (D16: 100 dominadas, 200 sentadillas, 350 saltos).</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.5 Conexión Romántica</h3>
-                            <p>Coqueteo, poesía, liderazgo. <br><strong>Acciones:</strong> plan cena, 3 frases coquetas, poema, regalo. <br><strong>Impacto:</strong> química romántica. <br><strong>Métrica:</strong> poema practicado, 6 frases.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.6 Espíritu Elevado</h3>
-                            <p>Fe, aura sagrada. <br><strong>Acciones:</strong> Oraciones, actos de bondad, meditaciones. <br><strong>Impacto:</strong> Aura expansiva. <br><strong>Métrica:</strong> 9 oraciones, 9 actos, 3 meditaciones.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.7 Carisma y Magnetismo</h3>
-                            <p>Habilidades sociales, presencia. <br><strong>Acciones:</strong> 7 actos sociales, 7 videos, practicar humor. <br><strong>Impacto:</strong> Liderazgo magnético. <br><strong>Métrica:</strong> 7 actos, 100 seguidores.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.8 Dinero y Legado</h3>
-                            <p>Ingresos, Visión Nex. <br><strong>Acciones:</strong> Visualización, planificación estratégica. <br><strong>Impacto:</strong> Abundancia, legado. <br><strong>Métrica:</strong> 70,000 CLP, 1 página funcional.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.9 Diario del Titán</h3>
-                            <p>Ingresos, Visión Nex. <br><strong>Acciones:</strong> Escribir en el Diario del Titán: "Hoy sangré por Martina". <br><strong>Impacto:</strong> Disciplina, legado personal. <br><strong>Métrica:</strong> 1 entrada diaria completada.</p>
-                        </div>
-                        <div class="mb-4">
-                            <h3>1.10 Cronograma D13</h3>
-                            <p>Disciplina diaria. <br><strong>Acciones:</strong> Seguir cronograma (5 AM-9 PM). <br><strong>Impacto:</strong> Consistencia, dominio del tiempo. <br><strong>Métrica:</strong> 100% cumplimiento del cronograma diario.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    // Audio control con fallback WebAudio
+    (function audioControl(){
+      const btn = document.getElementById('audio-btn');
+      const text = document.getElementById('audio-btn-text');
+      const iconPath = document.getElementById('icon-path');
+      const audioEl = document.getElementById('ambient-audio');
+      const LS_KEY = 'conyparce_audio_playing_v1';
 
-    <!-- Split Layout for Epic Objectives -->
-    <div class="split-container objetivos-container">
-        <div class="two-column-card flex-container-08">
-            <div id="objetivos-epicos">
-                <h2 class="section-header">
-                    2. Objetivos Épicos
-                    <span id="objetivos-progress" class="section-progress">Completadas: 0/9</span>
-                </h2>
-                <div class="section-content two-columns">
-                    <div>
-                        <div class="mb-4">
-                            <h3>2.1 Rutina Estricta</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo1-dias"><label for="objetivo1-dias">6 Días “Conquistado”</label></li>
-                                <li><input type="checkbox" id="objetivo1-horas"><label for="objetivo1-horas">50 Horas de Trabajo</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.2 Hacer Dinero</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo2-clientes"><label for="objetivo2-clientes">Filtrar Redes de Contactos</label></li>
-                                <li><input type="checkbox" id="objetivo2-dinero"><label for="objetivo2-dinero">70,000 CLP Generados</label></li>
-                                <li><input type="checkbox" id="objetivo2-pagina"><label for="objetivo2-pagina">Planificación para Hacer Dinero</label></li>
-                                <li><input type="checkbox" id="objetivo2-guia"><label for="objetivo2-guia">Guía para hacer Dinero</label></li>
-                                <li><input type="checkbox" id="objetivo2-guia1"><label for="objetivo2-guia1">Plan de Proyectos y servicios 10 horas</label></li>
-                                <li><input type="checkbox" id="objetivo2-guia2"><label for="objetivo2-guia2">Avanzar en proyectos 10 horas</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.3 Éxito Académico</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo3-horas"><label for="objetivo3-horas">10 Horas Estudio</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.4 Inteligencia y Habilidades</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo5-informatica"><label for="objetivo5-informatica">Estudiar Informática General</label></li>
-                                <li><input type="checkbox" id="objetivo5-politica"><label for="objetivo5-politica">Estudiar Política General</label></li>
-                                <li><input type="checkbox" id="objetivo5-salud"><label for="objetivo5-salud">Estudiar Salud General</label></li>
-                                <li><input type="checkbox" id="objetivo5-filosofia"><label for="objetivo5-filosofia">Estudiar Filosofía Clásica (Platón, Aristóteles)</label></li>
-                                <li><input type="checkbox" id="objetivo5-narrativa"><label for="objetivo5-narrativa">Estudiar Narrativa Personal (Estructura de Historias)</label></li>
-                                <li><input type="checkbox" id="objetivo5-reflexiones"><label for="objetivo5-reflexiones">10 Reflexiones</label></li>
-                                <li><input type="checkbox" id="objetivo5-anecdotas"><label for="objetivo5-anecdotas">20 Anécdotas Preparadas</label></li>
-                                <li><input type="checkbox" id="objetivo5-anecdotas1"><label for="objetivo5-anecdotas">Organizar aprendizajes y pizarra</label></li>
-                                <li><input type="checkbox" id="objetivo5-anecdotas2"><label for="objetivo5-anecdotas">Hoja de todas las areas y aprendizajes</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.5 Cero Malos Hábitos</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo6-cigarros"><label for="objetivo6-cigarros">0 Vicios</label></li>
-                                <li><input type="checkbox" id="objetivo6-nofap"><label for="objetivo6-nofap">7 Días NoFap</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.6 Portafolio Visión Nex</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo7-pagina"><label for="objetivo7-pagina">5 Horas Programando</label></li>
-                                <li><input type="checkbox" id="objetivo7-clientes"><label for="objetivo7-clientes">2 Horas Estructurando</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.7 Carisma Magnético</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo8-actos"><label for="objetivo8-actos">3 Actos Sociales</label></li>
-                                <li><input type="checkbox" id="objetivo8-comentarios"><label for="objetivo8-comentarios">Estudiar Lenguaje Corporal</label></li>
-                                <li><input type="checkbox" id="objetivo8-habilidades"><label for="objetivo8-habilidades">Mejorar Habilidades Sociales (Anécdotas, Contacto Visual)</label></li>
-                                <li><input type="checkbox" id="objetivo8-escucha"><label for="objetivo8-escucha">Practicar Escucha Activa y Humor</label></li>
-                                <li><input type="checkbox" id="objetivo8-analisis"><label for="objetivo8-analisis">Analizar Temas Previos con Martina</label></li>
-                                <li><input type="checkbox" id="objetivo8-analisis1"><label for="objetivo8-analisis">Crear reflexiones y cursos para enseñarle a mis hermanos</label></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="mb-4">
-                            <h3>2.8 Ayuno Espiritual</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo9-agua"><label for="objetivo9-agua">9 Litros de Agua</label></li>
-                                <li><input type="checkbox" id="objetivo9-ayuno"><label for="objetivo9-ayuno">Ayuno de 3 Días Completado</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.9 Reto de Conquista Sagrada</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo10-poemas"><label for="objetivo10-poemas">3 Poemas Escritos en Momento de Inspiración</label></li>
-                                <li><input type="checkbox" id="objetivo10-frases"><label for="objetivo10-frases">3 Frases Coquetas Memorizadas</label></li>
-                                <li><input type="checkbox" id="objetivo10-cena"><label for="objetivo10-cena">Plan de Cena Escrito y Visualizado</label></li>
-                                <li><input type="checkbox" id="objetivo10-regalo"><label for="objetivo10-regalo">Regalo Comprado</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.10 Impacto Social Sacrificado</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo11-actos"><label for="objetivo11-actos">3 Actos Bondadosos</label></li>
-                                <li><input type="checkbox" id="objetivo11-palabras"><label for="objetivo11-palabras">Comunicarme con Mis Más Cercanos</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.11 Resistencia Física Extrema</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo12-repeticiones"><label for="objetivo12-repeticiones">1,850 Repeticiones (450 dominadas, 450 sentadillas, 500 burpees, 450 abdominales)</label></li>
-                                <li><input type="checkbox" id="objetivo12-trote"><label for="objetivo12-trote">Trotar 32 Kilómetros Descalzo</label></li>
-                                <li><input type="checkbox" id="objetivo12-boxeo"><label for="objetivo12-boxeo">Entrenar Boxeo</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.12 Obra Filosófica Inmortal</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo13-ensayo"><label for="objetivo13-ensayo">Ensayo 1,000 Palabras</label></li>
-                                <li><input type="checkbox" id="objetivo13-sesiones"><label for="objetivo13-sesiones">7 Sesiones de Estudio</label></li>
-                                <li><input type="checkbox" id="objetivo13-parrafo"><label for="objetivo13-parrafo">3 Horas de Grabado</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.13 Conexión Familiar Eterna</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo14-escritos"><label for="objetivo14-escritos">5 Escritos</label></li>
-                                <li><input type="checkbox" id="objetivo14-ritual"><label for="objetivo14-ritual">Ritual de Perdón</label></li>
-                                <li><input type="checkbox" id="objetivo14-frases"><label for="objetivo14-frases">3 Frases de Gratitud</label></li>
-                                <li><input type="checkbox" id="objetivo14-actos"><label for="objetivo14-actos">3 Actos de Redención</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.14 Influencia Podcast y Enseñanzas</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo15-videos"><label for="objetivo15-videos">3 Videos Podcast</label></li>
-                                <li><input type="checkbox" id="objetivo15-seguidores"><label for="objetivo15-seguidores">3 Ensayos</label></li>
-                                <li><input type="checkbox" id="objetivo15-comentarios"><label for="objetivo15-comentarios">Reflexiones y Análisis de Mi Vida</label></li>
-                            </ul>
-                        </div>
-                        <div class="mb-4">
-                            <h3>2.15 Espíritu Puro</h3>
-                            <ul>
-                                <li><input type="checkbox" id="objetivo16-oraciones"><label for="objetivo16-oraciones">9 Oraciones Completadas</label></li>
-                                <li><input type="checkbox" id="objetivo16-bondad"><label for="objetivo16-bondad">9 Actos de Bondad</label></li>
-                                <li><input type="checkbox" id="objetivo16-meditaciones"><label for="objetivo16-meditaciones">3 Meditaciones de Chakras</label></li>
-                                <li><input type="checkbox" id="objetivo16-meditaciones1"><label for="objetivo16-meditaciones">Mejorar salud física, mental y espiritual, Areas claves de mi vida: 50 horas</label></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Metas (Middle, smaller width) -->
-        <div class="two-column-card progress-flex-08" id="metas">
-            <h2 class="section-header">
-                3. Metas
-                <span id="metas-progress" class="section-progress">Completadas: 0/1</span>
-            </h2>
-            <div class="section-content">
-                <ul>
-                    <li><input type="checkbox" id="meta-300k"><label for="meta-300k">Ganar 300,000 CLP</label></li>
-                    <li><input type="checkbox" id="meta-301k"><label for="meta-301k">Lograr pasar todos los ramos</label></li>
-                    <li><input type="checkbox" id="meta-302k"><label for="meta-302k">Lograr guía Mental</label></li>
-                </ul>
-            </div>
-        </div>
-        <!-- Tareas (Right) -->
-        <div class="two-column-card progress-flex-12" id="tareas">
-            <h2 class="section-header">
-                4. Tareas
-                <span id="tareas-progress" class="section-progress">Completadas: 0/21</span>
-            </h2>
-            <div class="section-content two-columns" style="max-height: 500px; overflow-y: auto; padding-right: 10px;">
-                <ul>
-                    <li><input type="checkbox" id="tarea1"><label for="tarea1">Ordenar ChatGPT</label></li>
-                    <li><input type="checkbox" id="tarea2"><label for="tarea2">Ordenar Notion</label></li>
-                    <li><input type="checkbox" id="tarea3"><label for="tarea3">Plan de salud</label></li>
-                    <li><input type="checkbox" id="tarea4"><label for="tarea4">Plan de estudio</label></li>
-                    <li><input type="checkbox" id="tarea5"><label for="tarea5">Estudiar minimo 20 horas esta semana</label></li>
-                    <li><input type="checkbox" id="tarea6"><label for="tarea6">Vender sitio web Inyección</label></li>
-                    <li><input type="checkbox" id="tarea7"><label for="tarea7">Trabajar en Inyección Master</label></li>
-                    <li><input type="checkbox" id="tarea8"><label for="tarea8">Camino de Aprendizaje</label></li>
-                    <li><input type="checkbox" id="tarea9"><label for="tarea9">Estudiar Inglés 20 horas</label></li>
-                    <li><input type="checkbox" id="tarea10"><label for="tarea10">Estudiar Matemáticas 20 horas</label></li>
-                    <li><input type="checkbox" id="tarea11"><label for="tarea11">Estudiar Salud 10 horas</label></li>
-                    <li><input type="checkbox" id="tarea12"><label for="tarea12">Desbloquear Honor 90</label></li>
-                    <li><input type="checkbox" id="tarea13"><label for="tarea13">Publicar Portafolio</label></li>
-                    <li><input type="checkbox" id="tarea14"><label for="tarea14">Generar 300.000 TheRealWorld</label></li>
-                    <li><input type="checkbox" id="tarea15"><label for="tarea15">Inscribirme al Boxeo</label></li>
-                    <li><input type="checkbox" id="tarea16"><label for="tarea16">Lograr 800 pts en el Ajedrez</label></li>
-                    <li><input type="checkbox" id="tarea17"><label for="tarea17">Leer 3 libros y practica</label></li>
-                    <li><input type="checkbox" id="tarea18"><label for="tarea18">Participar en Futbol, Basquet, y Rugby</label></li>
-                    <li><input type="checkbox" id="tarea19"><label for="tarea19">Reuniones con socios</label></li>
-                    <li><input type="checkbox" id="tarea20"><label for="tarea20">Documentos Profesionales</label></li>
-                    <li><input type="checkbox" id="tarea21"><label for="tarea21">Lograr 10 muscle-up</label></li>
-                </ul>
-            </div>
-        </div>
-    </div>
+      let playing = false;
+      let webAudio = null; // {ctx, gain, osc, lfo}
 
-    <!-- Horizontal Five-Row Layout -->
-    <div class="five-row-container">
-        <div class="five-row-card" id="practicas-potenciadoras">
-            <h2 class="section-header">
-                5. Prácticas Potenciadoras
-                <span id="practicas-progress" class="section-progress">Completadas: 0/20</span>
-            </h2>
-            <div class="section-content">
-                <ul>
-                    <li><input type="checkbox" id="practica1"><label for="practica1">Mano No Dominante</label></li>
-                    <li><input type="checkbox" id="practica2"><label for="practica2">Música de Frecuencias</label></li>
-                    <li><input type="checkbox" id="practica3"><label for="practica3">Hielo Facial</label></li>
-                    <li><input type="checkbox" id="practica4"><label for="practica4">Afirmaciones Nocturnas</label></li>
-                    <li><input type="checkbox" id="practica5"><label for="practica5">Meditación Extendida</label></li>
-                    <li><input type="checkbox" id="practica6"><label for="practica6">Ducha Fría</label></li>
-                    <li><input type="checkbox" id="practica7"><label for="practica7">Escritura de Gratitud</label></li>
-                    <li><input type="checkbox" id="practica8"><label for="practica8">Postura de Poder</label></li>
-                    <li><input type="checkbox" id="practica9"><label for="practica9">Visualización Guiada</label></li>
-                    <li><input type="checkbox" id="practica10"><label for="practica10">Respiración 4-7-8</label></li>
-                    <li><input type="checkbox" id="practica11"><label for="practica11">Diario de Sacrificio</label></li>
-                    <li><input type="checkbox" id="practica12"><label for="practica12">Look de Poder</label></li>
-                    <li><input type="checkbox" id="practica13"><label for="practica13">Historia Personal Ensayada</label></li>
-                    <li><input type="checkbox" id="practica14"><label for="practica14">Audio de Liderazgo</label></li>
-                    <li><input type="checkbox" id="practica15"><label for="practica15">Desafío Físico</label></li>
-                    <li><input type="checkbox" id="practica16"><label for="practica16">Filosofía Diaria de Reflexiones</label></li>
-                    <li><input type="checkbox" id="practica19"><label for="practica19">Escritura Poética</label></li>
-                    <li><input type="checkbox" id="practica20"><label for="practica20">Acto de Fe</label></li>
-                    <li><input type="checkbox" id="titanica15"><label for="titanica15">Chakras (7 sesiones)</label></li>
-                </ul>
-            </div>
-        </div>
-        <div class="five-row-card" id="distribucion-horas">
-            <h2 class="section-header">
-                7. Distribución de 92 Horas de Trabajo
-                <span id="horas-progress" class="section-progress">Completadas: 0/8</span>
-            </h2>
-            <div class="section-content">
-                <ul>
-                    <li><input type="checkbox" id="horas-informatica"><label for="horas-informatica">Informática (8 h)</label></li>
-                    <li><input type="checkbox" id="horas-politica"><label for="horas-politica">Política (2 h)</label></li>
-                    <li><input type="checkbox" id="horas-reflexiones"><label for="horas-reflexiones">Reflexiones y Escrituras (10 h)</label></li>
-                    <li><input type="checkbox" id="horas-sociales"><label for="horas-sociales">Habilidades Sociales (4 h)</label></li>
-                    <li><input type="checkbox" id="horas-anecdotas"><label for="horas-anecdotas">Anécdotas (2 h)</label></li>
-                    <li><input type="checkbox" id="horas-calculo"><label for="horas-calculo">Cálculo (26 h)</label></li>
-                    <li><input type="checkbox" id="horas-the-real-world"><label for="horas-the-real-world">TheRealWorld (25 h)</label></li>
-                    <li><input type="checkbox" id="horas-probabilidad"><label for="horas-probabilidad">Probabilidad (15 h)</label></li>
-                </ul>
-            </div>
-        </div>
-        <div class="five-row-card" id="estrategias-mentalidad">
-            <h2 class="section-header">
-                9. Estrategias de Mentalidad
-            </h2>
-            <div class="section-content">
-                <ul>
-                    <li>Ancla de Dolor</li>
-                    <li>Voto Diario</li>
-                    <li>Recompensa por Hábitos</li>
-                    <li>Escudo Anti-Tentación</li>
-                    <li>Revisión Nocturna</li>
-                    <li>Círculo de Fuego</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+      function setPlayUI(isPlaying){
+        playing = !!isPlaying;
+        btn.setAttribute('aria-pressed', String(playing));
+        if(playing){
+          // pause icon
+          iconPath.setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+          text.textContent = 'Pausar';
+          btn.classList.add('ring-2','ring-indigo-200');
+        } else {
+          // play icon
+          iconPath.setAttribute('d','M5 3v18l15-9L5 3z');
+          text.textContent = 'Escuchar nuestro cielo';
+          btn.classList.remove('ring-2','ring-indigo-200');
+        }
+      }
 
-    <!-- Registro de Hábitos Negativos -->
-    <div class="five-row-card" id="habit-tracker-container">
-        <h2 class="section-header">
-            Registro de Victoria sobre Hábitos Negativos
-            <span id="habits-progress" class="section-progress">Días consecutivos: 0</span>
-        </h2>
-        <div class="section-content">
-            <div class="habits-grid">
-                <div class="habit-card">
-                    <h3>No Fumar</h3>
-                    <div class="habit-buttons">
-                        <button class="habit-button success" onclick="markHabit('no-smoking')">Marcar Día Limpio</button>
-                        <button class="habit-button failure" onclick="resetHabit('no-smoking')">Marcar Fallo</button>
-                    </div>
-                    <p class="streak-counter" id="no-smoking-streak">Racha No Fumar: 0 días</p>
-                </div>
-                <div class="habit-card">
-                    <h3>NoFap</h3>
-                    <div class="habit-buttons">
-                        <button class="habit-button success" onclick="markHabit('nofap')">Marcar Día Limpio</button>
-                        <button class="habit-button failure" onclick="resetHabit('nofap')">Marcar Fallo</button>
-                    </div>
-                    <p class="streak-counter" id="nofap-streak">Racha NoFap: 0 días</p>
-                </div>
-                <div class="habit-card">
-                    <h3>No Procrastinar</h3>
-                    <div class="habit-buttons">
-                        <button class="habit-button success" onclick="markHabit('no-procrastination')">Marcar Día Productivo</button>
-                        <button class="habit-button failure" onclick="resetHabit('no-procrastination')">Marcar Fallo</button>
-                    </div>
-                    <p class="streak-counter" id="no-procrastination-streak">Racha No Procrastinar: 0 días</p>
-                </div>
-            </div>
+      // WebAudio ambient pad fallback
+      function createWebAudioPad(){
+        try{
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const master = ctx.createGain();
+          master.gain.value = 0.06; // very soft
+          master.connect(ctx.destination);
 
-            <!-- Calendario de Hábitos -->
-            <div class="habits-calendar">
-                <div class="calendar-header">
-                    <button id="prevMonth">❮</button>
-                    <span id="currentMonth">Junio 2025</span>
-                    <button id="nextMonth">❯</button>
-                </div>
-                <div class="weekdays-grid">
-                    <div class="weekday">Dom</div>
-                    <div class="weekday">Lun</div>
-                    <div class="weekday">Mar</div>
-                    <div class="weekday">Mié</div>
-                    <div class="weekday">Jue</div>
-                    <div class="weekday">Vie</div>
-                    <div class="weekday">Sáb</div>
-                </div>
-                <div id="calendar-days" class="calendar-grid">
-                    <!-- Los días se generarán dinámicamente con JavaScript -->
-                </div>
-            </div>
-        </div>
-    </div>
+          // two detuned oscillators for warmth
+          const oscA = ctx.createOscillator(); oscA.type = 'sine'; oscA.frequency.value = 220;
+          const oscB = ctx.createOscillator(); oscB.type = 'sine'; oscB.frequency.value = 220 * 1.005;
 
-    <div class="titan-horizontal-nav">
-        <button class="nav-btn" onclick="location.href='pages/templo.html'">Templo</button>
-        <button class="nav-btn" onclick="location.href='pages/atractivo.html'">Atractivo</button>
-        <button class="nav-btn" onclick="location.href='pages/centro-estudio.html'">Centro Estudio</button>
-        <button class="nav-btn" onclick="location.href='pages/financiero.html'">Financiero</button>
-        <button class="nav-btn" onclick="location.href='pages/learning-center.html'">Learning Center</button>
-        <button class="nav-btn" onclick="location.href='pages/menu-hub.html'">Menú Hub</button>
-        <button class="nav-btn" onclick="location.href='pages/rankings.html'">Rankings</button>
-        <button class="nav-btn" onclick="location.href='pages/analytics.html'">Analytics</button>
-        <button class="nav-btn" onclick="location.href='pages/configuracion.html'">Configuración</button>
-        <button class="nav-btn" onclick="location.href='pages/discord-ui.html'">Discord UI</button>
-        <button class="nav-btn" onclick="location.href='pages/testosterona.html'">Testosterona</button>
-    </div>
+          const gainA = ctx.createGain(); gainA.gain.value = 0.6;
+          const gainB = ctx.createGain(); gainB.gain.value = 0.6;
 
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>Guía del Titán</h3>
-            </div>
-        </div>
-    </footer>
-    <!-- Motivational Message -->
-    <div id="motivational-message" class="motivational-message"></div>
+          oscA.connect(gainA); gainA.connect(master);
+          oscB.connect(gainB); gainB.connect(master);
 
-    <script>
-        // Create animated star particles
-        function createStars() {
-            const starsContainer = document.getElementById('starsContainer');
-            const starCount = 50;
+          // slow LFO to modulate detune
+          const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.08; // very slow
+          const lfoGain = ctx.createGain(); lfoGain.gain.value = 6; // cents
+          lfo.connect(lfoGain);
 
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                
-                // Random positioning and size
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.width = (Math.random() * 3 + 1) + 'px';
-                star.style.height = star.style.width;
-                
-                // Random animation delay
-                star.style.animationDelay = Math.random() * 3 + 's';
-                
-                starsContainer.appendChild(star);
-            }
+          // apply LFO to detune via periodicWave set — fallback to small freq modulation
+          const lfoProcessor = ctx.createGain();
+          lfo.connect(lfoProcessor);
+
+          // start
+          oscA.start(); oscB.start(); lfo.start();
+
+          // Keep reference to stop later
+          webAudio = {ctx, master, oscA, oscB, lfo, gainA, gainB, lfoGain};
+          return true;
+        }catch(e){
+          console.warn('WebAudio no disponible', e);
+          webAudio = null;
+          return false;
+        }
+      }
+
+      function stopWebAudio(){
+        if(!webAudio) return;
+        try{
+          webAudio.oscA.stop(); webAudio.oscB.stop(); webAudio.lfo.stop();
+          webAudio.ctx.close();
+        }catch(e){/* ignored */}
+        webAudio = null;
+      }
+
+      // Try to play <audio> element first; if fails, fallback to WebAudio
+      async function doPlay(){
+        if(audioEl && audioEl.querySelector('source') && audioEl.querySelector('source').src){
+          try{
+            // ensure context resumed (some browsers require user gesture)
+            await audioEl.play();
+            return true;
+          }catch(e){
+            console.warn('Reproducción via <audio> falló, intentando WebAudio', e);
+            // fallthrough to webaudio
+          }
         }
 
-        // Initialize stars when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            createStars();
+        // create WebAudio if possible
+        if(!webAudio) createWebAudioPad();
+        if(webAudio){
+          // connect gains to destination softly
+          webAudio.master.gain.setValueAtTime(0.06, webAudio.ctx.currentTime);
+          return true;
+        }
+        return false;
+      }
+
+      function doPause(){
+        if(audioEl && !audioEl.paused){
+          audioEl.pause();
+          return true;
+        }
+        if(webAudio){
+          stopWebAudio();
+          return true;
+        }
+        return false;
+      }
+
+      // Initialize from localStorage
+      try{
+        const saved = localStorage.getItem(LS_KEY);
+        if(saved === '1'){
+          // don't autoplay without gesture; set UI to paused until user clicks
+          setPlayUI(false);
+        } else setPlayUI(false);
+      }catch(e){ setPlayUI(false); }
+
+      btn.addEventListener('click', async (ev) => {
+        if(!playing){
+          const ok = await doPlay();
+          if(ok) {
+            setPlayUI(true);
+            try{ localStorage.setItem(LS_KEY,'1'); }catch(e){}
+          } else {
+            // failed to play
+            setPlayUI(false);
+          }
+        } else {
+          doPause();
+          setPlayUI(false);
+          try{ localStorage.setItem(LS_KEY,'0'); }catch(e){}
+        }
+      });
+
+      // If the <audio> element ends unexpectedly, sync UI
+      if(audioEl){
+        audioEl.addEventListener('play', ()=> setPlayUI(true));
+        audioEl.addEventListener('pause', ()=> setPlayUI(false));
+        audioEl.addEventListener('error', ()=>{
+          console.warn('audio element error, will use fallback if available');
         });
+      }
 
-        // Definición de variables y constantes al inicio
-        const habits = ['no-smoking', 'nofap', 'no-procrastination'];
-        const habitNames = {
-            'no-smoking': 'No Fumar',
-            'nofap': 'NoFap',
-            'no-procrastination': 'No Procrastinar'
-        };
-        
-        // Inicializar las rachas al cargar la página
-        document.addEventListener('DOMContentLoaded', function() {
-            // Inicializar los contadores individuales
-            habits.forEach(habit => {
-                const streak = localStorage.getItem(`streak-${habit}`);
-                const streakCounter = document.getElementById(`${habit}-streak`);
-                if (streakCounter) {
-                    const streakValue = streak ? parseInt(streak) : 0;
-                    streakCounter.textContent = `Racha ${habitNames[habit]}: ${streakValue} días`;
-                    streakCounter.className = streakValue > 0 ? 'streak-counter success' : 'streak-counter';
-                }
-            });
-            
-            // Inicializar el contador global
-            updateGlobalStreak();
-            
-            // Inicializar el div de mensajes motivacionales si no existe
-            if (!document.getElementById('motivational-message')) {
-                const motivationalDiv = document.createElement('div');
-                motivationalDiv.id = 'motivational-message';
-                motivationalDiv.className = 'motivational-message';
-                document.body.appendChild(motivationalDiv);
-            }
-
-            // Inicializar el calendario cuando se carga la página
-            updateCalendar();
-        });
-        
-        // Función para actualizar el contador global
-        function updateGlobalStreak() {
-            const habitsProgress = document.getElementById('habits-progress');
-            if (habitsProgress) {
-                const streaks = habits.map(h => parseInt(localStorage.getItem(`streak-${h}`)) || 0);
-                const minStreak = Math.min(...streaks);
-                habitsProgress.textContent = `Días consecutivos: ${minStreak}`;
-            }
-        }
-        
-        // Función para marcar un día exitoso
-        function markHabit(habit) {
-            // Obtener la racha actual del localStorage
-            let currentStreak = parseInt(localStorage.getItem(`streak-${habit}`)) || 0;
-            
-            // Incrementar la racha en 1
-            currentStreak += 1;
-            
-            // Guardar la nueva racha en localStorage
-            localStorage.setItem(`streak-${habit}`, currentStreak.toString());
-            
-            // Actualizar el texto del contador en la UI
-            const streakCounter = document.getElementById(`${habit}-streak`);
-            if (streakCounter) {
-                streakCounter.textContent = `Racha ${habitNames[habit]}: ${currentStreak} días`;
-                streakCounter.className = 'streak-counter success';
-            }
-            
-            // Actualizar el contador global
-            updateGlobalStreak();
-            
-            // Mostrar mensaje motivacional
-            const messages = [
-                "¡Increíble! ¡Otro día más de victoria!",
-                "¡Sigue así, cada día más fuerte!",
-                "¡Tu determinación es imparable!",
-                "¡Un paso más hacia la grandeza!"
-            ];
-            
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            const motivationalDiv = document.getElementById('motivational-message');
-            if (motivationalDiv) {
-                motivationalDiv.textContent = randomMessage;
-                motivationalDiv.style.display = 'block';
-                setTimeout(() => {
-                    motivationalDiv.style.display = 'none';
-                }, 3000);
-            }
-
-            checkDayStatus(); // Agregar esta línea para actualizar el estado del día en el calendario
-        }
-
-        // Función para resetear una racha
-        function resetHabit(habit) {
-            // Resetear la racha a 0 en localStorage
-            localStorage.setItem(`streak-${habit}`, '0');
-            
-            // Actualizar el contador en la UI
-            const streakCounter = document.getElementById(`${habit}-streak`);
-            if (streakCounter) {
-                streakCounter.textContent = `Racha ${habitNames[habit]}: 0 días`;
-                streakCounter.className = 'streak-counter failure';
-            }
-            
-            // Actualizar el contador global
-            updateGlobalStreak();
-            
-            // Mostrar mensaje motivacional
-            const messages = [
-                "No importa caer, lo importante es levantarse.",
-                "Cada nuevo día es una nueva oportunidad.",
-                "¡Aprende y vuelve más fuerte!",
-                "La victoria está en no rendirse jamás."
-            ];
-            
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            const motivationalDiv = document.getElementById('motivational-message');
-            if (motivationalDiv) {
-                motivationalDiv.textContent = randomMessage;
-                motivationalDiv.style.display = 'block';
-                setTimeout(() => {
-                    motivationalDiv.style.display = 'none';
-                }, 3000);
-            }
-
-            checkDayStatus(); // Agregar esta línea para actualizar el estado del día en el calendario
-        }
-
-        // Calendario
-        let currentDate = new Date();
-        function updateCalendar() {
-            const year = currentDate.getFullYear();
-            const month = currentDate.getMonth();
-            const firstDay = new Date(year, month, 1);
-            const lastDay = new Date(year, month + 1, 0);
-            const daysInMonth = lastDay.getDate();
-            const startingDay = firstDay.getDay();
-
-            document.getElementById('currentMonth').textContent = 
-                new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(currentDate);
-
-            const calendarDays = document.getElementById('calendar-days');
-            calendarDays.innerHTML = '';
-
-            // Agregar espacios en blanco para los días anteriores al primer día del mes
-            for (let i = 0; i < startingDay; i++) {
-                const emptyDay = document.createElement('div');
-                emptyDay.className = 'calendar-day';
-                calendarDays.appendChild(emptyDay);
-            }
-
-            // Crear los días del mes
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dayElement = document.createElement('div');
-                dayElement.className = 'calendar-day';
-                dayElement.textContent = day;
-
-                // Verificar el estado del día
-                const dateStr = `${year}-${(month + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-                const dayStatus = localStorage.getItem(`habits-status-${dateStr}`);
-                
-                if (dayStatus === 'success') {
-                    dayElement.classList.add('success-day');
-                } else if (dayStatus === 'failure') {
-                    dayElement.classList.add('failure-day');
-                }
-
-                // NUEVO: Al hacer click, mostrar menú para marcar el día
-                dayElement.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    showDayMenu(dayElement, dateStr);
-                });
-
-                calendarDays.appendChild(dayElement);
-            }
-        }
-
-        // NUEVO: Menú flotante para marcar el día
-        function showDayMenu(targetElement, dateStr) {
-            // Eliminar menú anterior si existe
-            const oldMenu = document.getElementById('calendar-day-menu');
-            if (oldMenu) oldMenu.remove();
-
-            // Crear menú
-            const menu = document.createElement('div');
-            menu.id = 'calendar-day-menu';
-            menu.style.position = 'absolute';
-            menu.style.background = '#222';
-            menu.style.border = '1px solid #888';
-            menu.style.borderRadius = '8px';
-            menu.style.padding = '8px 10px';
-            menu.style.zIndex = 1000;
-            menu.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
-            menu.style.display = 'flex';
-            menu.style.gap = '8px';
-            menu.style.top = (targetElement.getBoundingClientRect().top + window.scrollY + 30) + 'px';
-            menu.style.left = (targetElement.getBoundingClientRect().left + window.scrollX) + 'px';
-
-            // Botón Logrado
-            const btnSuccess = document.createElement('button');
-            btnSuccess.textContent = '✔️ Logrado';
-            btnSuccess.style.background = '#2ecc40';
-            btnSuccess.style.color = '#fff';
-            btnSuccess.style.border = 'none';
-            btnSuccess.style.borderRadius = '5px';
-            btnSuccess.style.padding = '4px 10px';
-            btnSuccess.style.cursor = 'pointer';
-            btnSuccess.onclick = function() {
-                localStorage.setItem(`habits-status-${dateStr}`, 'success');
-                updateCalendar();
-                menu.remove();
-            };
-            menu.appendChild(btnSuccess);
-
-            // Botón Fallo
-            const btnFailure = document.createElement('button');
-            btnFailure.textContent = '❌ Fallo';
-            btnFailure.style.background = '#e74c3c';
-            btnFailure.style.color = '#fff';
-            btnFailure.style.border = 'none';
-            btnFailure.style.borderRadius = '5px';
-            btnFailure.style.padding = '4px 10px';
-            btnFailure.style.cursor = 'pointer';
-            btnFailure.onclick = function() {
-                localStorage.setItem(`habits-status-${dateStr}`, 'failure');
-                updateCalendar();
-                menu.remove();
-            };
-            menu.appendChild(btnFailure);
-
-            // Botón Cancelar
-            const btnCancel = document.createElement('button');
-            btnCancel.textContent = 'Cancelar';
-            btnCancel.style.background = '#888';
-            btnCancel.style.color = '#fff';
-            btnCancel.style.border = 'none';
-            btnCancel.style.borderRadius = '5px';
-            btnCancel.style.padding = '4px 10px';
-            btnCancel.style.cursor = 'pointer';
-            btnCancel.onclick = function() {
-                menu.remove();
-            };
-            menu.appendChild(btnCancel);
-
-            document.body.appendChild(menu);
-
-            // Cerrar menú al hacer click fuera
-            setTimeout(() => {
-                document.addEventListener('click', closeMenu, { once: true });
-            }, 10);
-            function closeMenu(e) {
-                if (!menu.contains(e.target)) menu.remove();
-            }
-        }
-
-        function checkDayStatus() {
-            const today = new Date();
-            const dateStr = today.toISOString().split('T')[0];
-            
-            // Verificar si todos los hábitos están marcados como exitosos
-            const allSuccess = habits.every(habit => 
-                parseInt(localStorage.getItem(`streak-${habit}`)) > 0
-            );
-
-            // Guardar el estado del día
-            localStorage.setItem(`habits-status-${dateStr}`, allSuccess ? 'success' : 'failure');
-            updateCalendar();
-        }
-
-        // Event listeners para los botones del calendario
-        document.getElementById('prevMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
-            updateCalendar();
-        });
-
-        document.getElementById('nextMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
-            updateCalendar();
-        });
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-        <script src="titan-interactive.js"></script>
-    </script>
-    <script>
-        // Dispatch eventos para el sistema RPG
-        document.addEventListener('change', (e) => {
-            if (e.target.type === 'checkbox' && e.target.checked) {
-                document.dispatchEvent(new CustomEvent('habitCompleted', {
-                    detail: { id: e.target.id, type: 'habit' }
-                }));
-            }
-        });
-    </script>
-
-    <!-- Espaciador para móvil -->
-    <div class="mobile-nav-spacer"></div>
-
-    <script>
-        // Registrar Service Worker        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(registration => {
-                        console.log('SW registrado:', registration);
-                    })
-                    .catch(error => {
-                        console.log('Error al registrar SW:', error);
-                    });
-            });
-
-        // Guardar el estado de los checkboxes
-        document.addEventListener('change', (e) => {
-            if (e.target.type === 'checkbox') {
-                // Guardar el estado del checkbox en localStorage
-                localStorage.setItem(`checkbox-${e.target.id}`, e.target.checked);
-
-                // Disparar evento para el sistema RPG (ya existente)
-                if (e.target.checked) {
-                    document.dispatchEvent(new CustomEvent('habitCompleted', {
-                        detail: { id: e.target.id, type: 'habit' }
-                    }));
-                }
-
-                // Actualizar contadores de progreso (ver paso 2)
-                updateProgress();
-            }
-        });
-
-        // Restaurar el estado de los checkboxes al cargar la página
-        document.addEventListener('DOMContentLoaded', () => {
-            // Restaurar rachas (ya existente)
-            habits.forEach(habit => {
-                const streak = localStorage.getItem(`streak-${habit}`);
-                const streakCounter = document.getElementById(`${habit}-streak`);
-                if (streakCounter) {
-                    const streakValue = streak ? parseInt(streak) : 0;
-                    streakCounter.textContent = `Racha ${habitNames[habit]}: ${streakValue} días`;
-                    streakCounter.className = streakValue > 0 ? 'streak-counter success' : 'streak-counter';
-                }
-            });
-            updateGlobalStreak();
-
-            // Restaurar estado de los checkboxes
-            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-                const savedState = localStorage.getItem(`checkbox-${checkbox.id}`);
-                if (savedState !== null) {
-                    checkbox.checked = savedState === 'true';
-                }
-            });
-
-            // Actualizar contadores de progreso (ver paso 2)
-            updateProgress();
-        });
-
-
-        function updateProgress() {
-            // Lista de secciones con sus respectivos checkboxes
-            const sections = [
-                {
-                    id: 'cronograma-daily',
-                    progressId: 'cronograma-progress-count',
-                    barId: 'cronograma-progress',
-                    textId: 'cronograma-progress-text',
-                    total: 29
-                },
-                {
-                    id: 'objetivos-epicos',
-                    progressId: 'objetivos-progress',
-                    total: 53
-                },
-                {
-                    id: 'metas',
-                    progressId: 'metas-progress',
-                    total: 3
-                },
-                {
-                    id: 'tareas',
-                    progressId: 'tareas-progress',
-                    total: 21
-                },
-                {
-                    id: 'practicas-potenciadoras',
-                    progressId: 'practicas-progress',
-                    total: 20
-                },
-                {
-                    id: 'distribucion-horas',
-                    progressId: 'horas-progress',
-                    total: 8
-                }
-            ];
-
-            sections.forEach(section => {
-                const container = document.getElementById(section.id);
-                if (!container) return;
-
-                const checkboxes = container.querySelectorAll('input[type="checkbox"]');
-                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
-                const progressElement = document.getElementById(section.progressId);
-                const total = section.total;
-
-                // Actualizar texto de progreso
-                if (progressElement) {
-                    progressElement.textContent = `Completadas: ${checkedCount}/${total}`;
-                }
-
-                // Actualizar barra de progreso (si existe)
-                if (section.barId) {
-                    const barElement = document.getElementById(section.barId);
-                    const textElement = document.getElementById(section.textId);
-                    const percentage = (checkedCount / total) * 100;
-
-                    if (barElement) {
-                        barElement.style.width = `${percentage}%`;
-                    }
-                    if (textElement) {
-                        textElement.textContent = `${Math.round(percentage)}% Completado`;
-                    }
-                }
-
-                // Guardar progreso en localStorage
-                localStorage.setItem(`progress-${section.id}`, checkedCount);
-            });
-        }
-
-
-        // Función para hacer las secciones colapsables
-document.addEventListener('DOMContentLoaded', function() {
-    // Hacer todos los encabezados de sección colapsables
-    document.querySelectorAll('.section-header').forEach(header => {
-        // Añadir clase y funcionalidad de colapsable
-        header.classList.add('collapsible');
-
-        // Obtener el contenido asociado
-        const content = header.nextElementSibling;
-        if (content && content.classList.contains('section-content')) {
-            // Establecer altura máxima inicial
-            content.style.maxHeight = content.scrollHeight + 'px';
-
-            // Añadir evento de clic
-            header.addEventListener('click', () => {
-                header.classList.toggle('collapsed');
-                content.classList.toggle('collapsed');
-
-                // Actualizar altura máxima si no está colapsado
-                if (!content.classList.contains('collapsed')) {
-                    content.style.maxHeight = content.scrollHeight + 'px';
-                }
-            });
-        }
-    });
-
-    // Opcional: Colapsar todas las secciones al inicio excepto la primera
-    const sections = document.querySelectorAll('.section-header');
-    sections.forEach((header, index) => {
-        if (index !== 0) {  // No colapsar la primera sección
-            header.click();  // Simular clic para colapsar
-        }
-    });
-});
-    </script>
-    <!-- 1. Agregar botón de reinicio en la tarjeta de rutina diaria -->
-    <script>
-        const cronogramaHeader = document.querySelector('#cronograma-daily .section-header');
-        if (cronogramaHeader) {
-            const resetBtn = document.createElement('button');
-            resetBtn.className = 'btn btn-outline-danger btn-sm ms-2';
-            resetBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Reiniciar Día';
-            resetBtn.style.float = 'right';
-            resetBtn.onclick = function() {
-                if (confirm('¿Seguro que quieres reiniciar todos los hábitos del día?')) {
-                    document.querySelectorAll('#cronograma-daily input[type="checkbox"]').forEach(cb => {
-                        cb.checked = false;
-                        localStorage.setItem(`checkbox-${cb.id}`, 'false');
-                    });
-                    updateProgress();
-                }
-            };
-            cronogramaHeader.appendChild(resetBtn);
-        }
-    </script>
-    <script src="scripts/migrate-progress.js"></script>
+      // expose for debugging
+      window.__conyAudio = {play: ()=>btn.click(), pause: ()=>{ if(playing) btn.click(); }};
+    })();
+  </script>
 </body>
 </html>
-
-
