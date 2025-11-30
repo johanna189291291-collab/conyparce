@@ -2,9 +2,7 @@ const CACHE_NAME = 'titan-app-v2';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
-    '/activation.html',
     '/dashboard.html',
-    '/styles/activation.css',
     '/styles/diseño.css',
     '/styles/titan-animations.css',
     '/styles/perfil-styles.css',
